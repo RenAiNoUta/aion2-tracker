@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aion2 Reset Tracker</title>
-<meta name="claude:search" content="A daily and weekly checklist for the MMORPG Aion 2 (Global, Season 2) with reset countdowns, tick boxes, counters and reminders, and chips to show or hide each section. It also has entry Combat Power for each dungeon, a step-by-step Combat Power route, shop buying priorities, and boss cheat sheets for Conquest, Transcendence and the Ludra raid. Dark navy, teal and gold look; works like a game homework or dailies tracker.">
+<meta name="claude:search" content="A daily and weekly checklist for the MMORPG Aion 2 (Global, Season 2) with reset countdowns, tick boxes, counters and reminders, and chips to show or hide each section. It also has entry Combat Power for each dungeon, a step-by-step Combat Power route, an Arcana card guide, shop buying priorities, and boss cheat sheets for Conquest, Transcendence and the Ludra raid. Dark navy, teal and gold look; works like a game homework or dailies tracker.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23161931%22/%3E%3Cpath%20d%3D%22M8%2030c6-10%2014-14%2022-14-6%204-9%208-10%2012%204-4%209-6%2014-6-6%204-9%209-10%2014%22%20fill%3D%22none%22%20stroke%3D%22%23e3b75e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M56%2030c-6-10-14-14-22-14%206%204%209%208%2010%2012-4-4-9-6-14-6%206%204%209%209%2010%2014%22%20fill%3D%22none%22%20stroke%3D%22%23e3b75e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M20%2042l8%208%2016-18%22%20fill%3D%22none%22%20stroke%3D%22%234fd3cb%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
@@ -160,6 +160,23 @@ section.list{display:flex;flex-direction:column;gap:8px}
 .buy li.skip{color:var(--muted)}
 .buy li.skip::marker{color:var(--muted)}
 #shop-priorities .dbody{padding-top:0}
+.atable{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.atable th{text-align:left;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:9px 12px;border-bottom:1px solid var(--line)}
+.atable td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.atable tr:last-child td{border-bottom:0}
+.atable td:first-child{white-space:nowrap}
+.atable .new,.atable .old{margin-left:6px}
+.atable.cls td{white-space:nowrap}
+.dbody .atable{background:var(--bg)}
+.old{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:var(--sunk);color:var(--muted);padding:1px 6px;border-radius:5px}
+.scroll{overflow-x:auto}
+.combo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.cb{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.cb h4{margin:0;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cb p{margin:0;font-size:.88rem}
+.cb .cset{font-weight:700;color:var(--accent);font-size:.95rem}
+@media (max-width:600px){.atable.sets thead{display:none}.atable.sets tr{display:grid;gap:4px;padding:10px 12px;border-bottom:1px solid var(--line)}.atable.sets tr:last-child{border-bottom:0}.atable.sets td{display:block;padding:0;border:0;white-space:normal}.atable.sets td[data-l]::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:.9rem;max-width:78ch}
 .mech{display:grid;grid-template-columns:minmax(120px,210px) 1fr;gap:8px 16px;margin:0;padding:0 16px 14px;font-size:.9rem}
 .mech dt{font-weight:600;color:var(--accent)}
 .mech dt.mid{color:var(--muted)}
@@ -247,7 +264,7 @@ footer a{color:var(--accent)}
 
   <nav class="jump" id="secNav" aria-label="Sections to show">
     <span class="lbl">Show</span>
-    <button type="button" class="chip" data-sec="listD" aria-pressed="true">Daily</button><button type="button" class="chip" data-sec="listW" aria-pressed="true">Weekly</button><button type="button" class="chip" data-sec="gear-route" aria-pressed="true">CP route</button><button type="button" class="chip" data-sec="shop-priorities" aria-pressed="true">Shops</button><button type="button" class="chip" data-sec="cheatsheet" aria-pressed="true">Conquest bosses</button><button type="button" class="chip" data-sec="transcendence-bosses" aria-pressed="true">Transcendence bosses</button><button type="button" class="chip" data-sec="ludra" aria-pressed="true">Ludra raid</button>
+    <button type="button" class="chip" data-sec="listD" aria-pressed="true">Daily</button><button type="button" class="chip" data-sec="listW" aria-pressed="true">Weekly</button><button type="button" class="chip" data-sec="gear-route" aria-pressed="true">CP route</button><button type="button" class="chip" data-sec="arcana" aria-pressed="true">Arcana</button><button type="button" class="chip" data-sec="shop-priorities" aria-pressed="true">Shops</button><button type="button" class="chip" data-sec="cheatsheet" aria-pressed="true">Conquest bosses</button><button type="button" class="chip" data-sec="transcendence-bosses" aria-pressed="true">Transcendence bosses</button><button type="button" class="chip" data-sec="ludra" aria-pressed="true">Ludra raid</button>
     <button type="button" class="mini" id="secAll">Show all</button>
   </nav>
 
@@ -316,6 +333,120 @@ footer a{color:var(--accent)}
       <a href="https://aion.nerfplz.com/gear-score/combat-power/" target="_blank" rel="noopener">CP gates ↗</a> ·
       <a href="https://timesaver.gg/blog/aion-2-combat-power-gear-guide" target="_blank" rel="noopener">Reaching 180k ↗</a> ·
       <a href="https://metabot.gg/en/aion-2/guides/season-2-guide" target="_blank" rel="noopener">Season 2 guide ↗</a></p>
+  </section>
+
+  <section class="list cheat" id="arcana">
+    <div class="list-h"><h2>Arcana</h2><span>Season 2 · six slots</span></div>
+    <div class="rules">
+      <span class="k">What changed on 16 Dec</span>
+      <ul>
+        <li><b>Sixth slot, Scales.</b> With six cards you can run a 4-piece and a 2-piece set at the same time.</li>
+        <li><b>Three new sets:</b> Punishing Overture (PvE bosses), Protected Soul (survival) and Indomitable Dedication (PvP). Only these three have a Scales card; Primal Vigor and Magic Armor don't.</li>
+        <li>New cards come only in Epic and Unique, and only from the <b>Submerged Life Temple</b> (180k / 210k / 240k CP).</li>
+        <li>Arcana now counts toward Combat Power. Your Season 1 cards stay and still work.</li>
+      </ul>
+    </div>
+
+    <div class="scroll"><table class="atable sets">
+      <thead><tr><th>Set</th><th>2 pieces</th><th>4 pieces</th><th>For</th></tr></thead>
+      <tbody>
+        <tr><td><b>Punishing Overture</b><span class="new">new</span></td><td data-l="2 pieces">+5% PvE Damage Tolerance</td><td data-l="4 pieces">+100 PvE Attack and +5% Boss Damage Boost while your HP is 70% or more</td><td data-l="For">PvE damage</td></tr>
+        <tr><td><b>Protected Soul</b><span class="new">new</span></td><td data-l="2 pieces">+5% Restoration</td><td data-l="4 pieces">+10% Status Effect Resist; a 10,000-damage shield for 5 s at 30% HP or less (2 min cooldown)</td><td data-l="For">Staying alive</td></tr>
+        <tr><td><b>Indomitable Dedication</b><span class="new">new</span></td><td data-l="2 pieces">+5% PvP Damage Tolerance</td><td data-l="4 pieces">+50% PvP Damage Tolerance and +1,000 Critical Hit Resist for 5 s after a stun, knockdown, airborne, grab, freeze or fear (2 min 30 s cooldown)</td><td data-l="For">PvP</td></tr>
+        <tr><td><b>Primal Vigor</b><span class="old">Season 1</span></td><td data-l="2 pieces">+60 PvE Attack at 70% HP or more</td><td data-l="4 pieces">+150 PvE Attack at 70% HP or more</td><td data-l="For">PvE, no Scales card</td></tr>
+        <tr><td><b>Magic Armor</b><span class="old">Season 1</span></td><td data-l="2 pieces">Restore 1,500 MP at 20% MP or less (30 s cooldown)</td><td data-l="4 pieces">+1,000 PvE Defense at 50% MP or more</td><td data-l="For">MP trouble, no Scales card</td></tr>
+      </tbody>
+    </table></div>
+
+    <details class="dg" open>
+      <summary><span class="dn">Which 4 + 2 to run</span></summary>
+      <div class="dbody"><div class="combo">
+        <div class="cb"><h4>PvE damage</h4><p class="cset">4 Punishing Overture + 2 Primal Vigor</p><p>The most recommended PvE layout right now. Punishing goes on Scales plus three other slots; keep your two best Season 1 Vigor cards in the last two.</p></div>
+        <div class="cb"><h4>Healer (Cleric)</h4><p class="cset">4 Punishing Overture + 2 Protected Soul</p><p>Clerics in PvE fight as damage support, so the damage set still leads. The Protected Soul pair adds Restoration. Our suggestion, not a tested meta.</p></div>
+        <div class="cb"><h4>Tank or progression</h4><p class="cset">4 Protected Soul + 2 Punishing Overture</p><p>The shield and status resist help where you still die to mechanics. Swap back to 4 Punishing once the fight is on farm. Our suggestion.</p></div>
+        <div class="cb"><h4>PvP</h4><p class="cset">4 Indomitable Dedication + 2 of another set</p><p>The 4-piece fires on the crowd control that decides most PvP fights.</p></div>
+      </div>
+      <p class="hint">Until you have four Unique cards of one new set, keep the 4-piece Primal Vigor you have and add a 2-piece of a new set on Scales plus your fifth slot.</p></div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Which card type for your class</span><span class="boss">Season 1 slots, PvE</span></summary>
+      <div class="dbody">
+        <div class="scroll"><table class="atable cls">
+          <thead><tr><th>Class</th><th>Chalice</th><th>Parchment</th><th>Compass</th><th>Bell</th><th>Mirror</th></tr></thead>
+          <tbody>
+            <tr><td>Cleric</td><td>Vigor</td><td>Vigor</td><td>Vigor</td><td>Magic</td><td>Vigor</td></tr>
+            <tr><td>Templar</td><td>Vigor</td><td>Vigor</td><td>Vigor</td><td>Magic</td><td>Magic</td></tr>
+            <tr><td>Gladiator</td><td>Vigor</td><td>Vigor</td><td>Magic</td><td>Magic</td><td>Magic</td></tr>
+            <tr><td>Assassin</td><td>Vigor</td><td>Vigor</td><td>Vigor</td><td>Magic</td><td>Vigor</td></tr>
+            <tr><td>Ranger</td><td>Vigor</td><td>Vigor</td><td>Magic</td><td>Magic</td><td>Magic</td></tr>
+            <tr><td>Sorcerer</td><td>Vigor</td><td>Vigor</td><td>Vigor</td><td>Magic</td><td>Vigor</td></tr>
+            <tr><td>Spiritmaster</td><td>Vigor</td><td>Vigor</td><td>Vigor</td><td>Magic</td><td>Vigor</td></tr>
+            <tr><td>Chanter</td><td>Vigor</td><td>Vigor</td><td>Vigor</td><td>Magic</td><td>Magic</td></tr>
+          </tbody>
+        </table></div>
+        <ul class="plain">
+          <li>The card type decides which skills can roll on it. Chalice can hold any of 22 skills (18% chance for one you want); Parchment and Compass each hold 6 active skills (67%); Bell and Mirror each hold 5 passives (80%).</li>
+          <li>Plan for skill level 20: base 10, Daevanion +4, one Arcana effect +4, two Soul Binding lines +2. Arcana is usually the missing piece.</li>
+          <li>Each card type can be equipped only once.</li>
+        </ul>
+        <p class="hint">No Brawler data yet.</p>
+      </div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Getting cards</span></summary>
+      <div class="dbody">
+        <ol class="buy">
+          <li><b>Submerged Life Temple</b> — the only source of the new sets. Players report stage 1 gives one chance at a card, stage 2 two rolls (100% and 20%), stage 3 two rolls (100% and 50%). NCSOFT hasn't published the rates. Frenzy at 5 minutes, session 1 hour.</li>
+          <li><b>Deus Research Base and Shattered Arkanis</b> (60k / 100k CP) — Season 1 cards, good as feed and for your Vigor pair.</li>
+          <li><b>Transmute</b> — you pick slot, set and skill filters, and get a Unique card. Season 2 cost: 1 filter 10 Mysterious Crystals + 2M Kina, 2 filters 30 + 5M, 3 filters 50 + 8M, 4 filters 70 + 11M. Older guides list lower prices, so check the button before paying.</li>
+          <li><b>Mysterious Crystals</b> — from Transcendence, from extracting spare cards, and from the Festive Bell Trader (30 Festive Bells each, 5 per server a week, until the 30 Dec maintenance).</li>
+          <li><b>Mirror of Scarlet Desire</b> (3 Feb, planned 240k / 270k / 300k CP) — the next source of Unique Arcana.</li>
+        </ol>
+        <p class="hint">Known issue: you can't transmute while you hold more than 500 Arcana. Extract or feed some first.</p>
+      </div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Enhancing</span></summary>
+      <div class="dbody">
+        <div class="scroll"><table class="atable">
+          <thead><tr><th>Grade</th><th>Effects</th><th>Max</th><th>EXP to max</th><th>Skill levels at max</th></tr></thead>
+          <tbody>
+            <tr><td>Common</td><td>1</td><td>+2</td><td>900</td><td>3</td></tr>
+            <tr><td>Rare</td><td>2</td><td>+3</td><td>4,200</td><td>5</td></tr>
+            <tr><td>Epic</td><td>3</td><td>+4</td><td>18,000</td><td>7</td></tr>
+            <tr><td>Unique</td><td>4</td><td>+5</td><td>93,000</td><td>9</td></tr>
+          </tbody>
+        </table></div>
+        <ul class="plain">
+          <li>Enhancing can't fail, and fed cards pass on their EXP. Which effect goes up is random.</li>
+          <li><b>New-set cards need twice the EXP per level, but give twice the EXP</b> when fed and twice the extraction points. A fresh one shows 0 / 6,000.</li>
+          <li>Feeding costs Kina: 5,000 per +0 spare card, 2,000 per Training Arcana, more for cards with stored EXP. Training Arcana is far cheaper than feeding hundreds of Common cards.</li>
+          <li>On a +5 card you can redistribute skill levels for 2 Mysterious Crystals and 100,000 Kina per skill.</li>
+          <li>Get a Scales card first, take it to +5, then feed later Scales drops into it.</li>
+        </ul>
+        <p class="hint">Enhancement table is from Season 1 game data.</p>
+      </div>
+    </details>
+
+    <div class="rules cp">
+      <span class="k">Order of work</span>
+      <ol>
+        <li>Fill all six slots. Any card in Scales beats an empty slot.</li>
+        <li>Keep your Season 1 Vigor 4-piece and add a new-set pair on Scales plus one slot.</li>
+        <li>From 180k CP, farm Submerged Life Temple for Punishing Overture (or your role's set). Go up a stage as soon as your CP allows; higher stages roll more Unique cards.</li>
+        <li>Switch to the new 4-piece once you hold four Unique cards of the set.</li>
+        <li>Save crystals for one 1–2 filter Transmute on the card you'll keep longest, usually the Chalice.</li>
+        <li>Take your keepers to +5, then redistribute skills where a roll landed on the wrong skill.</li>
+      </ol>
+    </div>
+    <p class="hint">Set bonuses are from the Global 16 Dec patch notes. Combos and class picks are community recommendations; healer and tank combos are our suggestion.
+      <a href="https://aion.nerfplz.com/guides/scales-arcana/" target="_blank" rel="noopener">Scales Arcana (nerfplz) ↗</a> ·
+      <a href="https://cixgaming.com/articles/aion-2-season-2-arcana/" target="_blank" rel="noopener">Which set to build (cixgaming) ↗</a> ·
+      <a href="https://gamerstogether.cz/en/aion-2-arcana-guide/" target="_blank" rel="noopener">Cards by class (gamerstogether) ↗</a> ·
+      <a href="https://timesaver.gg/blog/aion-2-arcana-guide" target="_blank" rel="noopener">Enhancing and Transmute (timesaver) ↗</a></p>
   </section>
 
   <section class="list cheat" id="shop-priorities">
@@ -398,6 +529,7 @@ footer a{color:var(--accent)}
       <summary><span class="dn">Events and passes</span><span class="req">expire</span></summary>
       <div class="dbody"><ol class="buy">
         <li><b>Winter's Blessing:</b> 5 Snowflake Crystals make a Hidden Cube key, 2 a week per server.</li>
+        <li><b>Festive Bell Trader:</b> Mysterious Crystals for Arcana Transmute, 30 Festive Bells each, 5 per server a week, until the 30 Dec maintenance. Bells come from attendance and season missions.</li>
         <li><b>Event coins:</b> buy the one-off per-server item first, then anything that gives more runs. Skip random skin chests and short buffs. Unspent coins vanish when the event ends.</li>
         <li><b>Pass Shop:</b> coins restarted at zero on 16 Dec. AION's Call ends 13 Jan, New Tide 10 Mar.</li>
       </ol></div>
@@ -1041,7 +1173,7 @@ function infoHTML(t){
   if (I.more) h += '<div class="blk more"><span class="k">How to get more</span>'+li(I.more)+'</div>';
   const links = (I.links||[]).concat(R&&R.src&&!(I.links||[]).includes(R.src)?[R.src]:[]);
   if (t.id==="conquest"||t.id==="exploration") links.unshift(["Conquest bosses ↓","#cheatsheet",1]);
-  if (t.id==="transc") links.unshift(["Transcendence bosses ↓","#transcendence-bosses",1]);
+  if (t.id==="transc") links.unshift(["Transcendence bosses ↓","#transcendence-bosses",1],["Arcana guide ↓","#arcana",1]);
   if (t.id==="shops") links.unshift(["What to buy first ↓","#shop-priorities",1]);
   if (t.id==="raid") links.unshift(["Ludra cheatsheet ↓","#ludra",1]);
   if (links.length) h += '<div class="links">'+links.map(l=>l[2]?'<a href="'+l[1]+'">'+esc(l[0])+'</a>':'<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>').join("")+'</div>';
