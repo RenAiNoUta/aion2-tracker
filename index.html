@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aion2 Reset Tracker</title>
-<meta name="claude:search" content="A daily and weekly checklist for the MMORPG Aion 2 (Global, Season 2) with reset countdowns, tick boxes, counters and reminders. It also has entry Combat Power for each dungeon, a step-by-step Combat Power route, shop buying priorities, and boss cheat sheets for Conquest, Transcendence and the Ludra raid. Dark navy, teal and gold look; works like a game homework or dailies tracker.">
+<meta name="claude:search" content="A daily and weekly checklist for the MMORPG Aion 2 (Global, Season 2) with reset countdowns, tick boxes, counters and reminders, and chips to show or hide each section. It also has entry Combat Power for each dungeon, a step-by-step Combat Power route, shop buying priorities, and boss cheat sheets for Conquest, Transcendence and the Ludra raid. Dark navy, teal and gold look; works like a game homework or dailies tracker.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23161931%22/%3E%3Cpath%20d%3D%22M8%2030c6-10%2014-14%2022-14-6%204-9%208-10%2012%204-4%209-6%2014-6-6%204-9%209-10%2014%22%20fill%3D%22none%22%20stroke%3D%22%23e3b75e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M56%2030c-6-10-14-14-22-14%206%204%209%208%2010%2012-4-4-9-6-14-6%206%204%209%209%2010%2014%22%20fill%3D%22none%22%20stroke%3D%22%23e3b75e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M20%2042l8%208%2016-18%22%20fill%3D%22none%22%20stroke%3D%22%234fd3cb%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
@@ -180,9 +180,14 @@ section.list{display:flex;flex-direction:column;gap:8px}
 .route ol li::marker{font-family:var(--f-mono);font-size:.8rem;color:var(--accent)}
 .bb .mid{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;background:var(--sunk);color:var(--muted);padding:1px 6px;border-radius:5px;font-weight:700}
 .dbody .links a{color:var(--accent)}
-.jump{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.86rem}
-.jump a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
-.jump a:hover{color:var(--fg);border-color:var(--accent)}
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.jump .lbl{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 12px 5px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.86rem;font-weight:500}
+.chip::before{content:"";width:16px;height:16px;border-radius:5px;border:2px solid var(--line);box-sizing:border-box;flex:none}
+.chip[aria-pressed="true"]{color:var(--fg);border-color:var(--accent);background:var(--accent-soft)}
+.chip[aria-pressed="true"]::before{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3L12.5 5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.chip:hover{border-color:var(--accent)}
+.jump .mini{background:none;border:0;padding:4px 6px;color:var(--accent);font-size:.82rem;text-decoration:underline;text-underline-offset:3px}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 section.list{scroll-margin-top:12px}
@@ -240,8 +245,10 @@ footer a{color:var(--accent)}
     </div>
   </div>
 
-  <nav class="jump" aria-label="Sections">
-    <a href="#listD">Daily</a><a href="#listW">Weekly</a><a href="#gear-route">CP route</a><a href="#shop-priorities">Shops</a><a href="#cheatsheet">Conquest bosses</a><a href="#transcendence-bosses">Transcendence bosses</a><a href="#ludra">Ludra raid</a>
+  <nav class="jump" id="secNav" aria-label="Sections to show">
+    <span class="lbl">Show</span>
+    <button type="button" class="chip" data-sec="listD" aria-pressed="true">Daily</button><button type="button" class="chip" data-sec="listW" aria-pressed="true">Weekly</button><button type="button" class="chip" data-sec="gear-route" aria-pressed="true">CP route</button><button type="button" class="chip" data-sec="shop-priorities" aria-pressed="true">Shops</button><button type="button" class="chip" data-sec="cheatsheet" aria-pressed="true">Conquest bosses</button><button type="button" class="chip" data-sec="transcendence-bosses" aria-pressed="true">Transcendence bosses</button><button type="button" class="chip" data-sec="ludra" aria-pressed="true">Ludra raid</button>
+    <button type="button" class="mini" id="secAll">Show all</button>
   </nav>
 
   <div class="rotation" id="rotation"></div>
@@ -923,7 +930,7 @@ const REQ = {
   fieldboss:{min:"Lv 45", rows:[["Character level","45"]]}
 };
 
-const DEF = () => ({v:1, checks:{}, rem:{}, hidden:[], maxOv:{}, custom:[], warn:{d:true,dh:2,w:true,wh:12}, sound:true, ilvl:"", cp:"", updatedAt:0});
+const DEF = () => ({v:1, checks:{}, rem:{}, hidden:[], maxOv:{}, custom:[], warn:{d:true,dh:2,w:true,wh:12}, sound:true, ilvl:"", cp:"", secOff:[], updatedAt:0});
 let S = DEF();
 const LS = "aion2-tracker-v1", LSF = "aion2-fired-v1";
 try { const r = localStorage.getItem(LS); if (r) S = Object.assign(DEF(), JSON.parse(r)); } catch(e){}
@@ -972,7 +979,7 @@ async function initSync(){
         try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e){}
         render();
         if (document.activeElement!==$("myCp")) $("myCp").value = S.cp || "";
-        renderStages(); bindSettings();
+        renderStages(); bindSettings(); applySections();
       } else if (first && (!remote || (remote.updatedAt||0) < (S.updatedAt||0)) && S.updatedAt) {
         save();
       }
@@ -1213,6 +1220,32 @@ document.addEventListener("change", e => {
   if (row && el.dataset.act==="max") { const v=Math.max(1,Math.min(50,parseInt(el.value)||1)); S.maxOv[row.dataset.id]=v; save(); render(); }
 });
 $("btnEdit").onclick = () => { editing=!editing; render(); };
+/* ---------- show / hide sections ---------- */
+function applySections(){
+  const off = Array.isArray(S.secOff) ? S.secOff : [];
+  document.querySelectorAll("#secNav .chip").forEach(c => {
+    const on = !off.includes(c.dataset.sec);
+    c.setAttribute("aria-pressed", String(on));
+    const sec = $(c.dataset.sec); if (sec) sec.hidden = !on;
+  });
+  $("secAll").hidden = off.length === 0;
+}
+function setSection(id, on){
+  const off = new Set(Array.isArray(S.secOff) ? S.secOff : []);
+  on ? off.delete(id) : off.add(id);
+  S.secOff = [...off]; save(); applySections();
+}
+$("secNav").addEventListener("click", e => {
+  const c = e.target.closest(".chip");
+  if (c) setSection(c.dataset.sec, c.getAttribute("aria-pressed") !== "true");
+});
+$("secAll").onclick = () => { S.secOff = []; save(); applySections(); };
+// a link inside the page to a hidden section turns that section back on
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const sec = document.getElementById(a.getAttribute("href").slice(1));
+  if (sec && sec.hidden && document.querySelector('#secNav .chip[data-sec="'+sec.id+'"]')) setSection(sec.id, true);
+});
 $("btnSettings").onclick = () => { const p=$("settings"); p.hidden=!p.hidden; $("btnSettings").classList.toggle("on",!p.hidden); };
 function bindSettings(){
   $("wDaily").checked=S.warn.d; $("wDailyH").value=S.warn.dh; $("wWeekly").checked=S.warn.w; $("wWeeklyH").value=S.warn.wh; $("sound").checked=S.sound;
@@ -1248,6 +1281,7 @@ $("myCp").value = S.cp || "";
 let cpTimer=null;
 $("myCp").addEventListener("input", () => { clearTimeout(cpTimer); cpTimer=setTimeout(()=>{ S.cp = $("myCp").value; save(); renderStages(); }, 500); });
 renderStages();
+applySections();
 render(); tick(); setInterval(tick, 1000);
 initSync();
 })();
