@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aion2 Reset Tracker</title>
+<meta name="claude:search" content="A daily and weekly checklist for the MMORPG Aion 2 (Global, Season 2) with reset countdowns, tick boxes, counters and reminders. It also has entry Combat Power for each dungeon, a step-by-step Combat Power route, shop buying priorities, and boss cheat sheets for Conquest, Transcendence and the Ludra raid. Dark navy, teal and gold look; works like a game homework or dailies tracker.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23161931%22/%3E%3Cpath%20d%3D%22M8%2030c6-10%2014-14%2022-14-6%204-9%208-10%2012%204-4%209-6%2014-6-6%204-9%209-10%2014%22%20fill%3D%22none%22%20stroke%3D%22%23e3b75e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M56%2030c-6-10-14-14-22-14%206%204%209%208%2010%2012-4-4-9-6-14-6%206%204%209%209%2010%2014%22%20fill%3D%22none%22%20stroke%3D%22%23e3b75e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M20%2042l8%208%2016-18%22%20fill%3D%22none%22%20stroke%3D%22%234fd3cb%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
@@ -60,6 +61,9 @@ h1 small{display:block;font-family:var(--f-body);font-size:.78rem;letter-spacing
 
 .rotation{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--gold-soft);border-radius:var(--r);padding:10px 14px;font-size:.9rem}
 .rotation b{font-weight:600}
+.rotation .soon{display:flex;flex-wrap:wrap;gap:4px 14px;width:100%;font-size:.84rem;color:var(--muted)}
+.rotation .soon span b{color:var(--fg);font-weight:600}
+.rotation .pl{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 
 section.list{display:flex;flex-direction:column;gap:8px}
 .list-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
@@ -148,6 +152,14 @@ section.list{display:flex;flex-direction:column;gap:8px}
 .dg[open] summary::before{transform:rotate(90deg)}
 .dn{font-family:var(--f-display);font-size:1.12rem}
 .boss{font-size:.84rem;color:var(--muted)}
+.new{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:var(--accent-soft);color:var(--accent);padding:1px 6px;border-radius:5px}
+.bb li.hard-note::marker{color:var(--gold)}
+.dbody .hint{margin:0}
+.buy{margin:0;padding:0 16px 14px 38px;display:flex;flex-direction:column;gap:6px;font-size:.9rem;max-width:78ch}
+.buy li::marker{font-family:var(--f-mono);color:var(--gold);font-weight:600}
+.buy li.skip{color:var(--muted)}
+.buy li.skip::marker{color:var(--muted)}
+#shop-priorities .dbody{padding-top:0}
 .mech{display:grid;grid-template-columns:minmax(120px,210px) 1fr;gap:8px 16px;margin:0;padding:0 16px 14px;font-size:.9rem}
 .mech dt{font-weight:600;color:var(--accent)}
 .mech dt.mid{color:var(--muted)}
@@ -176,7 +188,7 @@ html{scroll-behavior:smooth}
 section.list{scroll-margin-top:12px}
 .ilv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
 .ilv label{font-weight:600}
-.ilv input{width:110px;font-family:var(--f-mono);font-size:1rem;background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.ilv input{width:130px;font-family:var(--f-mono);font-size:1rem;background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
 .stages{display:flex;flex-direction:column;gap:6px}
 .stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
 .stage summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 16px}
@@ -206,7 +218,7 @@ footer a{color:var(--accent)}
 <body>
 <div class="wrap">
   <header class="top">
-    <h1><small>Aion2 · Global</small>Reset Tracker</h1>
+    <h1><small>Aion2 · Global · Season 2</small>Reset Tracker</h1>
     <div class="toolbar">
       <button class="btn" id="btnEdit" type="button">Edit list</button>
       <button class="btn" id="btnSettings" type="button">Reminders</button>
@@ -229,7 +241,7 @@ footer a{color:var(--accent)}
   </div>
 
   <nav class="jump" aria-label="Sections">
-    <a href="#listD">Daily</a><a href="#listW">Weekly</a><a href="#gear-route">Gear route</a><a href="#cheatsheet">Conquest bosses</a><a href="#transcendence-bosses">Transcendence bosses</a>
+    <a href="#listD">Daily</a><a href="#listW">Weekly</a><a href="#gear-route">CP route</a><a href="#shop-priorities">Shops</a><a href="#cheatsheet">Conquest bosses</a><a href="#transcendence-bosses">Transcendence bosses</a><a href="#ludra">Ludra raid</a>
   </nav>
 
   <div class="rotation" id="rotation"></div>
@@ -272,45 +284,133 @@ footer a{color:var(--accent)}
   </section>
 
   <section class="list" id="gear-route">
-    <div class="list-h"><h2>Gear route</h2><span>Fresh 45 → 3,000 iL</span></div>
+    <div class="list-h"><h2>Combat Power route</h2><span>Season 2 · fresh 45 → 360k CP</span></div>
     <div class="ilv">
-      <label for="myIlvl">My item level</label>
-      <input type="number" id="myIlvl" min="0" max="5000" step="10" inputmode="numeric" placeholder="e.g. 1850">
+      <label for="myCp">My Combat Power</label>
+      <input type="number" id="myCp" min="0" max="2000000" step="1000" inputmode="numeric" placeholder="e.g. 165000">
       <span class="note" id="ilvlNote">Enter it to highlight your current stage.</span>
     </div>
     <div class="stages" id="stages"></div>
     <div class="rules cp">
-      <span class="k">Combat Power, in order of value</span>
+      <span class="k">Raising Combat Power, in order of value</span>
       <ol>
-        <li>Replace your lowest item level slot first. Item level is the biggest driver of CP.</li>
-        <li>Enhance Epic and Unique gear to +10. Weapons, armor and accessories can't fail up to +10. <b>Clash Runes are different:</b> only +1 is safe.</li>
-        <li>Fill all Arcana slots, then upgrade card grades.</li>
-        <li>Spend every Daevanion Crystal and open more Daevanion nodes.</li>
-        <li>Stigma: spend Abyss Points on Stigma Shards until your main Stigmas reach level 20.</li>
-        <li>Pet Genus: Insight 10 on all five boards gives the Unbound by Genus title (+4.5% PvE damage).</li>
-        <li>Collect titles and wings. Owned ones add stats permanently.</li>
-        <li>Amplified Enhancement last. It matters mostly at very high CP.</li>
+        <li>Fill item level first: Unique gear in every slot at +10, every Manastone and Theostone socket, every Daevanion point. About 45 CP per profile item level point.</li>
+        <li>Put a card in the new sixth Arcana slot (Scales). Any card beats an empty slot.</li>
+        <li>Stigmas to level 20 in all five slots (75 shards each). Players estimate around 12,500 CP per Stigma at 20, the biggest single lever.</li>
+        <li>Main skills to level 20. The jumps are bigger at 8, 12, 16 and 20.</li>
+        <li>Soul Binding lines on weapon, guard and gloves; Combat Speed and Damage Boost first.</li>
+        <li>Weapon and guard to +15. Past +10 it can fail: about 65 / 50 / 35 / 25 / 20% for +11 to +15. <b>Clash Runes</b> are riskier: only +1 is safe, and a failed attempt destroys the rune.</li>
+        <li>Collections: titles, wings, pets (Genus Insight 10 on all boards gives +4.5% PvE damage) and Pantheon statues. They're permanent.</li>
+        <li>From 180k: Heroic gear and the Marchutan board (fed by Cradle of Nihility fragments).</li>
       </ol>
     </div>
-    <p class="hint">Global thresholds from community guides (Oct 2026). Conquest tiers open at 700, 1,400 and 2,100; Transcendence stages at 1,600, 1,900, 2,200 and 2,500. Korean guides list higher numbers, so ignore those.
-      <a href="https://raidrelay.com/aion-2-gear-score-guide" target="_blank" rel="noopener">Raid Relay ↗</a> ·
-      <a href="https://odealo.com/articles/progression-from-fresh-45-to-2800-aion-2-guide" target="_blank" rel="noopener">Odealo ↗</a> ·
-      <a href="https://corpus.gg/blog/aion-2/gear-score-guide" target="_blank" rel="noopener">Corpus ↗</a> ·
-      <a href="https://timesaver.gg/blog/aion-2-hard-mode-expedition-guide" target="_blank" rel="noopener">Hard mode ↗</a></p>
+    <p class="hint">Since 16 Dec, Expeditions, Transcendence, the Sanctuary and the Ascension Trial check Combat Power instead of item level. NCSOFT hasn't published a CP formula, so per-upgrade gains are player estimates. For reference: on 5 Dec the median level 45 Global profile had about 143k CP, the top 25% about 222k.
+      <a href="https://shugo.gg/news/global-patch-notes-2026-12-16" target="_blank" rel="noopener">Patch notes ↗</a> ·
+      <a href="https://aion.nerfplz.com/gear-score/combat-power/" target="_blank" rel="noopener">CP gates ↗</a> ·
+      <a href="https://timesaver.gg/blog/aion-2-combat-power-gear-guide" target="_blank" rel="noopener">Reaching 180k ↗</a> ·
+      <a href="https://metabot.gg/en/aion-2/guides/season-2-guide" target="_blank" rel="noopener">Season 2 guide ↗</a></p>
+  </section>
+
+  <section class="list cheat" id="shop-priorities">
+    <div class="list-h"><h2>What to buy first</h2><span>Season 2 shops</span></div>
+    <div class="rules">
+      <span class="k">General rules</span>
+      <ul>
+        <li>Buy what turns into permanent power first (Stigma Shards, Daevanion Crystals, statues), then materials for a craft you'll really finish. Skins and wings last.</li>
+        <li>Abyss Points, Phantasmal Fragments and Centuryroot Tokens carry over between seasons. Oath Coin: Season 2 and event coins don't, so spend those before they expire.</li>
+        <li>Many limits are per server or per account, so buy them on your main.</li>
+      </ul>
+    </div>
+
+    <details class="dg">
+      <summary><span class="dn">Abyss Trade Shop</span><span class="req">Abyss Points · keeps</span><span class="boss">Abyss window › Trade Shop</span></summary>
+      <div class="dbody"><ol class="buy">
+        <li><b>Stigma Shard</b> — 10,000 / 15,000 / 20,000 / 25,000 AP, 50 at each price, 200 per character. The biggest shard source in the game; buy until your main Stigmas reach 20.</li>
+        <li><b>Potential Stone: Abyss (Unique)</b> — the first 2 a week at 25,000 AP (later steps cost 50k–100k). Buy both every week while you work on gear Potential.</li>
+        <li><b>Daevanion Crystal: Azphel</b> — the first 20 at 10,000 AP each (per character, not weekly), then 20k / 40k / 80k.</li>
+        <li><b>New in Season 2:</b> Potential Stone: Abyss (Heroic), Fighting Spirit Belt and its Enhance Scroll, Devotion Rune Chest. NCSOFT didn't publish prices; the Heroic Potential Stone matters once you wear Heroic gear.</li>
+        <li class="skip">Later: PvP amulet scrolls (only if you PvP), skins and wings.</li>
+      </ol></div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Nightmare Trade Shop</span><span class="req">Phantasmal Fragments · keeps</span><span class="boss">Nightmare window › Shop</span></summary>
+      <div class="dbody"><ol class="buy">
+        <li><b>Daevanion Crystal</b> — 300 each, 50 per character. Five crystals cost what one shard costs here.</li>
+        <li><b>Stigma Shard</b> — 1,500 each, 70 per character (raised from 50 in Season 2).</li>
+        <li><b>Colossus statues</b> for the Pantheon: Zikel's Apparition 14,000, Kaisinel's Illusion 21,000 (new, unlocks after you beat that Layer II boss). Permanent stats.</li>
+        <li><b>New in Season 2:</b> Rampaging Fearsome Mind and Transfer Stone (Heroic). Buy them when you start Heroic crafting, not before.</li>
+        <li>Long-term goal: Nightmare Wings, 160,000.</li>
+        <li class="skip">Skip: skill reset books at their current price.</li>
+      </ol></div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Festival Shop</span><span class="req">Centuryroot Tokens · keeps</span><span class="boss">Shugo Festival</span></summary>
+      <div class="dbody"><ol class="buy">
+        <li><b>Radiant Odyle</b> — 250 tokens (was 1,000), 3 a week per server. The best deal here since Season 2.</li>
+        <li><b>Daevanion Crystal</b> — 50, 100, 200, then 400 each (limits 10 / 10 / 15 / 15, 50 per character). The first 20 cost 1,500 tokens in total.</li>
+        <li><b>Stigma Shard</b> — 300 each, 70 per character. Switch to these once crystals reach the 400 step.</li>
+      </ol></div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Season Shop</span><span class="req">Oath Coin: Season 2 · expires 10 Mar</span><span class="boss">Main menu › Season › Shop</span></summary>
+      <div class="dbody"><ol class="buy">
+        <li><b>Amplify Stone Fragment (Unique)</b> — 300 each, 20 per account. Cheap and always useful.</li>
+        <li><b>Wrathful materials</b> for the Dragon Lord piece you're actually crafting, e.g. Wrathful Ego 5,800 (15 per account). New: <b>Wrathful Curse</b> (5 per server), also a Cradle of Nihility drop.</li>
+        <li><b>Rampaging Fearsome Mind</b> (5 per server) and <b>Transfer Stone (Heroic)</b> (2 per server) — Heroic crafting and Superior Transfer.</li>
+        <li><b>Tuning Stone</b> — 30 per server.</li>
+        <li>If they're in the Season 2 list: Mysterious Crystal (Arcana transmutes and rerolls) and Philosopher's Stone: Revelation. In Season 1 they cost 25,000 (5 per account) and 30,000 (2 per account).</li>
+        <li>Big goal: wings (Talisra Wings cost 210,000 per character in Season 1). Only after the materials.</li>
+        <li class="skip">Skip: potions, scrolls and Hidden Cube keys unless you're short. Spend every coin before the 10 Mar maintenance.</li>
+      </ol>
+      <p class="hint">NCSOFT published only the new items and their limits; the other Season 2 prices are from game data and the Season 1 list, so check the shop.</p></div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Wind Breeze Merchant</span><span class="req">Kina · weekly until 13 Jan</span><span class="boss">Shop › Wind Breeze</span></summary>
+      <div class="dbody"><ol class="buy">
+        <li><b>Lower Abyss Rift Stone</b> — 10,000 Kina, 6 per server a week. Abyss base time is only 1 h now, so these matter.</li>
+        <li><b>Outer Abyss Rift Stone</b> — 10,000 Kina, 2 per server a week.</li>
+        <li><b>Instant Clear Ticket: Unknown Fissure</b> — 28 per server a week (was 14).</li>
+        <li><b>Odyle Energy</b> — lasts four weeks after purchase, then renews.</li>
+      </ol>
+      <p class="hint">Stones and energy bought before 13 Jan can still be used afterwards.</p></div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Command Merchant</span><span class="req">Kina · weekly</span><span class="boss">Capital / Outer Abyss</span></summary>
+      <div class="dbody"><ol class="buy">
+        <li><b>Duty Commands</b> — buy your weekly limit before Wednesday. You can finish them later, but the purchase limit resets.</li>
+        <li><b>Outer Abyss Command Merchant</b> — new: Commands done in the Outer Abyss, 12 per server.</li>
+      </ol></div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Events and passes</span><span class="req">expire</span></summary>
+      <div class="dbody"><ol class="buy">
+        <li><b>Winter's Blessing:</b> 5 Snowflake Crystals make a Hidden Cube key, 2 a week per server.</li>
+        <li><b>Event coins:</b> buy the one-off per-server item first, then anything that gives more runs. Skip random skin chests and short buffs. Unspent coins vanish when the event ends.</li>
+        <li><b>Pass Shop:</b> coins restarted at zero on 16 Dec. AION's Call ends 13 Jan, New Tide 10 Mar.</li>
+      </ol></div>
+    </details>
+    <p class="hint"><a href="https://aion.nerfplz.com/economy/what-to-buy/" target="_blank" rel="noopener">What to buy (nerfplz) ↗</a> · <a href="https://timesaver.gg/blog/aion-2-abyss-shop" target="_blank" rel="noopener">Abyss shop ↗</a> · <a href="https://metabot.gg/en/aion-2/shops" target="_blank" rel="noopener">Every shop item ↗</a></p>
   </section>
 
   <section class="list cheat" id="cheatsheet">
-    <div class="list-h"><h2>Conquest bosses</h2><span>5 dungeons</span></div>
+    <div class="list-h"><h2>Conquest bosses</h2><span>7 dungeons</span></div>
     <div class="rules">
       <span class="k">Before every boss</span>
       <ul>
         <li><b>Wait for the whole party before pulling.</b> Anyone outside the arena when the fight starts is locked out.</li>
         <li><b>Save stagger for the checks.</b> High damage doesn't mean high stagger. Slot a Stagger Stigma (+50) if checks keep failing.</li>
+        <li><b>Hard (120k CP for every Season 1 dungeon):</b> 4-minute Frenzy on the bosses and 3 revives per player. Mechanics are the same as Normal unless noted.</li>
       </ul>
     </div>
 
     <details class="dg">
-      <summary><span class="dn">Krao Cave</span><span class="req">iL 700</span><span class="boss">Final: Ultimate Berk</span></summary>
+      <summary><span class="dn">Krao Cave</span><span class="req">40k · Hard 120k CP</span><span class="boss">Final: Ultimate Berk</span></summary>
       <div class="dbody">
         <div class="route"><span class="k">Route</span><ol>
           <li>Left branch: Neglected Gadioton. Right branch: Enhanced Harcon. Both optional, but each kill improves the final cube.</li>
@@ -337,7 +437,7 @@ footer a{color:var(--accent)}
     </details>
 
     <details class="dg">
-      <summary><span class="dn">Urugugu Canyon</span><span class="req">iL 1,400</span><span class="boss">Final: Divine Auldor</span></summary>
+      <summary><span class="dn">Urugugu Canyon</span><span class="req">60k · Hard 120k CP</span><span class="boss">Final: Divine Auldor</span></summary>
       <div class="dbody">
         <div class="route"><span class="k">Route</span><ol>
           <li>Forest path to Guardian Captain Raur near the entrance.</li>
@@ -364,7 +464,39 @@ footer a{color:var(--accent)}
     </details>
 
     <details class="dg">
-      <summary><span class="dn">Draupnir</span><span class="req">iL 700</span><span class="boss">Final: Transcendent Bakarma</span></summary>
+      <summary><span class="dn">Vakron Sky Island</span><span class="req">60k · Hard 120k CP</span><span class="boss">Final: Boulder Lord Vakron</span></summary>
+      <div class="dbody">
+        <div class="route"><span class="k">Route</span><ol>
+          <li>A debuff stacks up as you travel. At 3 stacks you're rooted until a teammate attacks you. Walking past a Fog Spiritstone resets it.</li>
+          <li>Bind at the Root Hill Kisk before the first boss.</li>
+          <li>Wind currents: enter, let go of the movement keys once launched, and press Space to open your wings. Don't hold W or dodge mid-air.</li>
+          <li>Tiere, then Thamon (Kisk on his island). Kill the enemy with the yellow arrow to open doors; you don't have to clear everything.</li>
+          <li>After Thamon, fly to collect four elements (Fire, Water, Earth, Wind) and place each on its altar to open the way.</li>
+          <li>Bind at the last Kisk past the final platform, then Boulder Lord Vakron.</li>
+        </ol></div>
+        <div class="bb"><h4>Tiere</h4><ul>
+          <li>Alternating hand strikes hit one half of the arena, then the other. Dodge the first, then reposition for the second.</li>
+          <li>Keep her facing away from the party for the two swipes.</li>
+          <li class="warn"><b>"Don't touch those flowers":</b> destroy the flower, then stack in the safe zone. Green mist covers the arena; stay close to her and move together in one direction (clockwise) so the poison puddles stay in one place.</li>
+        </ul></div>
+        <div class="bb"><h4>Thamon</h4><ul>
+          <li>Indicator over the whole arena: jump it. Small circles: dodge.</li>
+          <li class="warn"><b>Grab and slam / petrify:</b> a petrified player is sure to be hit by the next shockwave. Teammates attack them to break the stone before the slam.</li>
+          <li><b>Healing aura (about every 8 s):</b> red glow means physical attacks heal him, purple means magic. Hold that damage type until it ends.</li>
+        </ul></div>
+        <div class="bb"><h4>Boulder Lord Vakron <span class="fin">final</span></h4><ul>
+          <li>His AoE roots a player in place. Attack the trapped teammate to free them.</li>
+          <li>Alternating hand strikes have no ground marker. Watch the animation.</li>
+          <li class="warn"><b>Arena glows red (Surging Thorn):</b> three golden shockwaves, then a bigger eruption. Jump each wave as it reaches you, then jump once more and glide through the eruption.</li>
+          <li class="warn"><b>Lodestone Prison:</b> he pulls everyone to the center and walls you in. Target the reddish Vakron Cracked Rock, break it and walk out through the gap right away.</li>
+          <li>A kill timer runs under his HP bar (about 5 minutes). If it reaches zero, the party wipes.</li>
+        </ul></div>
+        <div class="links"><a href="https://mobalytics.gg/gamebase/guides/aion-2-vakron-sky-island" target="_blank" rel="noopener">Route guide ↗</a><a href="https://www.dtgre.com/2026/11/aion-2-vakron-sky-island-hard-mode-guide.html" target="_blank" rel="noopener">Hard mode ↗</a></div>
+      </div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Draupnir</span><span class="req">40k · Hard 120k CP</span><span class="boss">Final: Transcendent Bakarma</span></summary>
       <div class="dbody">
         <div class="route"><span class="k">Route</span><ol>
           <li>Use the Abyss Entrance Control Device. A tank holds aggro while one player channels it.</li>
@@ -392,7 +524,7 @@ footer a{color:var(--accent)}
     </details>
 
     <details class="dg">
-      <summary><span class="dn">Fire Temple</span><span class="req">iL 2,100</span><span class="boss">Final: Kromede's Desire</span></summary>
+      <summary><span class="dn">Fire Temple</span><span class="req">80k · Hard 120k CP</span><span class="boss">Final: Kromede's Desire</span></summary>
       <div class="dbody">
         <div class="route"><span class="k">Route</span><ol>
           <li>Path of Atonement.</li>
@@ -421,7 +553,7 @@ footer a{color:var(--accent)}
     </details>
 
     <details class="dg">
-      <summary><span class="dn">Ferocious Horn Den</span><span class="req">iL 2,100</span><span class="boss">Final: Ferocious Horn Nuakum</span></summary>
+      <summary><span class="dn">Ferocious Horn Den</span><span class="req">80k · Hard 120k CP</span><span class="boss">Final: Ferocious Horn Nuakum</span></summary>
       <div class="dbody">
         <div class="route"><span class="k">Route</span><ol>
           <li>Watchdog Kwapo.</li>
@@ -452,13 +584,86 @@ footer a{color:var(--accent)}
         <div class="links"><a href="https://wikily.gg/aion-2/dungeon-maps/ferocious-horn-den" target="_blank" rel="noopener">Interactive map ↗</a></div>
       </div>
     </details>
+    <details class="dg">
+      <summary><span class="dn">Cradle of Nihility</span><span class="new">Season 2</span><span class="req">180k · Hard 220k CP</span><span class="boss">Final: Afflicted Bakarma</span></summary>
+      <div class="dbody">
+        <div class="route"><span class="k">Route</span><ol>
+          <li>Go straight ahead and climb the rock.</li>
+          <li>Use the Windstream device. Jump out mid-stream (Space) and glide left onto Veltiras's platform. You can skip the trash.</li>
+          <li>After Veltiras, drop off the platform and glide back into the Windstream.</li>
+          <li>Jumping section: stop at each edge and hop one platform at a time. Run-jumps and dashes slide you off.</li>
+          <li>Activate the Kisk before Valkan, or a wipe sends you back to the start. Walk between the mobs without pulling.</li>
+          <li>Afflicted Bakarma, the final boss.</li>
+        </ol></div>
+        <div class="bb"><h4>Multiverse Veltiras</h4><ul>
+          <li class="warn"><b>Nebula Collapse (twice per fight):</b> eight blue orbs ring the boss and everyone gets a targeted circle. Drop your circle on an orb to destroy it. Spread in a cross, one player per direction, and take at least 2 orbs each. A surviving orb explodes for about 30,000, and dodging doesn't save you.</li>
+          <li class="warn"><b>Colored domes (~50%):</b> the boss goes to the center and can't be targeted. Get into the dome of your own color within 7–8 s. Outside it you die.</li>
+          <li>Tank laser is wider than it looks; step aside. Donut ring: step out, then back in. Jump the wave when the ring reaches you.</li>
+          <li>Big AoE under the boss: perfect-dodge it.</li>
+        </ul></div>
+        <div class="bb"><h4>Solemn Valkan</h4><ul>
+          <li class="warn"><b>Charge into a stone (twice):</b> he leaps to the edge, stones appear (3 the first time, 4 the second) and he marks a player with an eye. The marked player stands so his charge line hits the stone that matches his shield color. Move only when the ground marker disappears.</li>
+          <li>Leftover stones explode at the end: one is survivable, two wipe the party. A wrong stone is better than no stone.</li>
+          <li>He can be staggered. Save big cooldowns for that window.</li>
+          <li>Pull, then three AoEs: heal up before the pull, spread after it so your AoEs don't overlap, and leave the big one around the boss on the third.</li>
+          <li>Weapon stuck in the ground: break it with a few hits or stay away.</li>
+        </ul></div>
+        <div class="bb"><h4>Afflicted Bakarma <span class="fin">final</span></h4><ul>
+          <li>Stay tight behind him in melee range. Most attacks go forward and to the sides.</li>
+          <li class="warn"><b>Spinning swords:</b> he teleports to the center. The safe slice moves 3 times (4 hits). Circle him in the same direction the swords turn; one player calls it.</li>
+          <li><b>Shared line on the tank:</b> everyone joins the tank's line. Anyone who misses it takes a heavy hit, a knockdown and a defense debuff.</li>
+          <li><b>Tank safe zone:</b> the tank is rooted and a damaging field fills the arena. Stay in the tank's circle, which moves with the tank. Tank: walk slowly, no gap-closers.</li>
+          <li><b>Red circle on the tank (reverse stack):</b> everyone else runs to the edge of the safe zone. The tank blocks or uses an immunity.</li>
+          <li>Projectile lines: stand next to the first one; the second aims at its safe spot. On Hard they stack a bleed, so the healer cleanses.</li>
+          <li class="warn"><b>Below 1/3:</b> purple vortexes appear and the arena shrinks. Don't step in them, and drag the boss away from them.</li>
+          <li class="hard-note"><b>Hard:</b> green circle (Collapsed Cradle): he teleports to the arena edge; stand in the green circle under him when it ends. 4-minute Frenzy and 3 revives per player.</li>
+        </ul></div>
+        <p class="hint">Mechanics come from Korean runs and early Global clears, so timings can differ slightly. Dying Dramata's Nest opens 23 Dec.</p>
+        <div class="links"><a href="https://gamerstogether.cz/en/aion-2-cradle-of-nihility/" target="_blank" rel="noopener">Full guide ↗</a><a href="https://aion.nerfplz.com/dungeons/cradle-of-nihility/" target="_blank" rel="noopener">Loot and modes ↗</a></div>
+      </div>
+    </details>
   </section>
 
   <section class="list cheat" id="transcendence-bosses">
-    <div class="list-h"><h2>Transcendence bosses</h2><span>2 dungeons</span></div>
+    <div class="list-h"><h2>Transcendence bosses</h2><span>3 dungeons</span></div>
 
     <details class="dg">
-      <summary><span class="dn">Deus Research Base</span><span class="req">iL 1,600</span><span class="boss">Final: Atiel</span></summary>
+      <summary><span class="dn">Submerged Life Temple</span><span class="new">Season 2</span><span class="req">★1 180k · ★2 210k · ★3 240k CP</span><span class="boss">Final: Submerged Emon</span></summary>
+      <div class="dbody">
+        <div class="route"><span class="k">Route</span><ol>
+          <li>Register at the first Kisk, then kill mobs along the way. The final boss only opens once the points counter on screen is high enough, so don't skip everything.</li>
+          <li>Sealed Statues lock a room until its monster dies. Freed elite guardians join along the way.</li>
+          <li>Singing Ellyde. After her, take the jump pad in the middle of the arena and glide to the left entrance.</li>
+          <li>Deep Sea Pydeon.</li>
+          <li>Submerged Altar: Submerged Emon. Locked-out players use the Prison Door Lever or come back via the Kisk.</li>
+        </ol></div>
+        <div class="bb"><h4>Singing Ellyde</h4><ul>
+          <li><b>Bubbles:</b> circles under players trap whoever they hit. A trapped player takes damage over time, can't be healed and eats a triple line attack. Dodge the circles; a teammate jumps onto the trapped player to free them.</li>
+          <li class="warn"><b>Song:</b> three orange circles appear in order, then turn into donuts. Step into 1, then 2, then 3 in the same order.</li>
+          <li>Water walls slow you. Avoid them, or cleanse with a yellow potion or a Cleric.</li>
+        </ul></div>
+        <div class="bb"><h4>Deep Sea Pydeon</h4><ul>
+          <li><b>Four stones (3 red, 1 blue):</b> his stagger bar locks and the stones spin. When they stop, stand in line with the blue one.</li>
+          <li><b>~50%, rotating walls:</b> they spin, vanish, then spin the other way. Stand between two walls near the center; contact drains HP fast.</li>
+          <li class="warn"><b>~20–25%, tide:</b> five ring waves plus falling rocks and icicles. Stay 10+ m away, jump the waves and keep moving. This phase kills the most players.</li>
+          <li>Staggering him during his charge stops the attack and its projectiles.</li>
+        </ul></div>
+        <div class="bb"><h4>Submerged Emon <span class="fin">final</span></h4><ul>
+          <li>Almost every hit stacks poison. Cleanse with a yellow potion or a Cleric.</li>
+          <li><b>Soul chain (opening):</b> 2–3 players are chained to their clones; go back to your clone. The tank turns him away from the party right away.</li>
+          <li><b>Hammers:</b> circles land on the two farthest players and leave long puddles. Carry them to the arena edge; never drop puddles in the middle or on the tank.</li>
+          <li>Spinning charge goes for the tank: melee clear out. Hammer waves: jump them, inward toward the boss.</li>
+          <li>Star bubble AoE traps players: jump onto them, tank first.</li>
+          <li class="warn"><b>Screaming Storm (early and late):</b> he goes to the center and pads glow at the edge. Run to a pad (2–3 fit), then glide to the boss. On the second storm he moves, so follow him. Anyone left on the ground dies.</li>
+          <li class="warn"><b>~50%, soul collecting:</b> a slow wall rotates and white spirits appear in two rings. Split 2 + 2: DPS take the inner ring, support the outer. Collect them all; three or more missed wipes the party.</li>
+        </ul></div>
+        <p class="hint">Only source of the new Arcana sets and the sixth slot, Scales. Mechanics come from Korean runs; Global stages may add or drop modifiers.</p>
+        <div class="links"><a href="https://gamerstogether.cz/en/aion-2-submerged-life-temple/" target="_blank" rel="noopener">Full guide ↗</a><a href="https://metabot.gg/en/aion-2/guides/submerged-life-temple-guide" target="_blank" rel="noopener">Stages and Arcana ↗</a></div>
+      </div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Deus Research Base</span><span class="req">★1 60k · ★2 100k CP</span><span class="boss">Final: Atiel</span></summary>
       <div class="dbody">
         <div class="route"><span class="k">Route</span><ol>
           <li>Guard Troopers Captain Gelcos.</li>
@@ -477,7 +682,7 @@ footer a{color:var(--accent)}
           <li>The tank pulls him to the far end or a corner.</li>
           <li>Rotating lasers: jump them. They come in series, so the first beam isn't the last.</li>
           <li>White ring on a player: it explodes after ~3 s. That player moves away. Several marks means everyone spreads.</li>
-          <li class="warn">Don't pull him onto the stone floor at the glide-off point, or the fight resets.</li>
+          <li class="warn">Don't pull him onto the stone floor at the glide-off point; players report the fight resets.</li>
         </ul></div>
         <div class="bb"><h4>Atiel <span class="fin">final</span></h4><ul>
           <li>Gather the whole party on the platform before pulling.</li>
@@ -492,7 +697,7 @@ footer a{color:var(--accent)}
     </details>
 
     <details class="dg">
-      <summary><span class="dn">Shattered Arkanis</span><span class="req">iL 1,600</span><span class="boss">Final: Talisra of the Void</span></summary>
+      <summary><span class="dn">Shattered Arkanis</span><span class="req">★1 60k · ★2 100k CP</span><span class="boss">Final: Talisra of the Void</span></summary>
       <div class="dbody">
         <div class="route"><span class="k">Route</span><ol>
           <li>Siliator of Deceit.</li>
@@ -508,7 +713,7 @@ footer a{color:var(--accent)}
         </ul></div>
         <div class="bb"><h4>Ruthilis of Pain</h4><ul>
           <li class="warn">The opening AoE toward the entrance can kill. Don't come in through the middle.</li>
-          <li>Quadrant cleaves leave lightning puddles that kill on contact. Rotate clockwise to the next safe quadrant, never through old puddles.</li>
+          <li>Quadrant cleaves leave lightning puddles that kill on contact. Rotate to the next safe quadrant (groups usually go clockwise), never through old puddles.</li>
           <li>From 95%: a donut jump on the farthest player. Red arena or big donut: get under the boss.</li>
           <li>Ring after the lightning: jump it. Don't regroup until your own explosion resolves.</li>
           <li><b>From 50%:</b> guillotine lines that bleed and knock down. Spread out.</li>
@@ -526,35 +731,95 @@ footer a{color:var(--accent)}
     </details>
   </section>
 
-  <footer>Resets: daily 07:00 UTC, weekly Wednesday 07:00 UTC (server 16:00). Checks clear themselves at each reset. Info and item levels come from community guides for the Global client; menu names can differ slightly in game. <span id="syncNote"></span></footer>
+  <section class="list cheat" id="ludra">
+    <div class="list-h"><h2>Sanctuary: Ludra</h2><span>10 players</span></div>
+    <details class="dg" open>
+      <summary><span class="dn">Abyssal Forge: Ludra</span><span class="req">Easy 160k · Normal 180k · Hard 200k CP</span><span class="boss">Final: Eternal Ludra</span></summary>
+      <div class="dbody">
+        <div class="route"><span class="k">Route and setup</span><ol>
+          <li>10 players: 2 tanks, 2 healers, the rest DPS. For the middle part you split into two parties of five, each with a tank and a healer. The Rahu party needs a Ranger; the Ketu party needs a Cleric who can heal hard.</li>
+          <li>Central Abyss Fusion Reactor, all 10 players.</li>
+          <li>Party 1 fights Isolation Specialist Rahu, party 2 fights Abyssal Wings Ketu, at the same time.</li>
+          <li>Everyone regroups for Eternal Ludra. He goes berserk after 10 minutes of combat.</li>
+          <li>A run can last 2 hours. Easy has unlimited revives, no Frenzy and easier mechanics; Normal and Hard limit revives.</li>
+        </ol></div>
+        <div class="bb"><h4>Fusion Reactor</h4><ul>
+          <li>Donut: stand close to the core. X-shaped AoE: stand between its arms.</li>
+          <li class="warn">When the shield goes up, the core takes almost no damage. One or two mobile DPS jump to the called side reactor, break it and come back. Tanks and healers stay at the core.</li>
+        </ul></div>
+        <div class="bb"><h4>Isolation Specialist Rahu <span class="mid">party 1</span></h4><ul>
+          <li class="warn"><b>Purple bomb (20 s):</b> pass it to an adjacent player before it runs out. If nobody takes it or the holder dies, it leaves a puddle. <b>Three puddles wipe the party.</b></li>
+          <li>Stay off the tank (splash damage) and jump the rings. Fight from his sides: frontal cone and a laser behind.</li>
+          <li>Red line on a player: drag it away from the safe cone, then dash behind Rahu just before it fires.</li>
+          <li>Red donuts on everyone: stack and jump. Arrow circle: everyone stacks on that player, then the healer tops up.</li>
+          <li><b>75%:</b> he knocks everyone to the edge. Run back, stack on the marked player, drop puddles at the edge.</li>
+          <li><b>50%:</b> the arena splits into four sections. Stay together in one of them.</li>
+          <li class="warn"><b>25%, Feeding Time:</b> four Abyss Predators spawn. Aim the red lines through them; every predator left alive counts as a failed bomb.</li>
+        </ul></div>
+        <div class="bb"><h4>Abyssal Wings Ketu <span class="mid">party 2</span></h4><ul>
+          <li>Lasers: the raised hand shows the side the sweep comes from. A hit is close to lethal.</li>
+          <li>He jumps a marked player. If the tank blocks, the ring is cancelled; otherwise jump it.</li>
+          <li class="warn"><b>Spirit phase:</b> split into two sides and kill spirits from south to north before they reach him. Don't touch the white beam or let it reach a live spirit (fear). Then stack in the white safe zone with heals and defensives.</li>
+          <li><b>Eyes:</b> face the red one, turn your back to the blue one. Later they come in threes, followed by a donut.</li>
+          <li>Falling orbs: two catchers jump under them before they explode.</li>
+          <li class="warn"><b>Soul crystals:</b> break your own crystal right before the arena-wide hit for 4 s of immunity. One per player; don't break it early.</li>
+        </ul></div>
+        <div class="bb"><h4>Eternal Ludra <span class="fin">final</span></h4><ul>
+          <li>The tank turns him away from the raid. Never stand behind him (tail stun). Jump the purple circles from his paw slams.</li>
+          <li class="warn"><b>Orb towers:</b> four players soak the blue towers; the red one needs a block or immunity, usually a tank chosen before the pull.</li>
+          <li>Tornadoes: melee stay on Ludra, ranged lead them away. The breath target walks away from the group.</li>
+          <li>Red AoE and rotating cross: run to the edge until the center clears, then stand on the diagonals.</li>
+          <li class="warn"><b>50%, bingo:</b> a grid of tiles and a 15 s raid-wide wipe cast. Assign search areas in pairs before the pull, find the safe tile and pile in. He's staggered for 10 s after.</li>
+          <li>Three lines: the arena shrinks and only his front can be hit. Step onto each line as it fades (horizontal, then the two diagonals).</li>
+          <li class="warn"><b>35%, red and blue:</b> red and blue players near each other take heavy damage. Agree on sides before the pull (blue left, red right) and never cross.</li>
+          <li><b>25%:</b> second bingo. Jump the circles first, then search.</li>
+          <li class="warn"><b>10%:</b> he's invulnerable while one colored circle per player drops. Step into a circle of your color with about 2 s left, then finish him.</li>
+        </ul></div>
+        <p class="hint">Rewards: Easy, Normal and Hard share a guaranteed reward at 8 Sanctuary Points (1 / 2 / 4 per cube, doubled with Membership). 3 vouchers + 5M Kina make Ludra's Bracelet. CP gates come from game data; NCSOFT hasn't published them. Chalice of Muspel follows on 27 Jan (planned 280k / 320k / 360k CP).</p>
+        <div class="links"><a href="https://vtomes.com/aion2/guides/ludra-raid-guide/" target="_blank" rel="noopener">Full guide ↗</a><a href="https://gamerstogether.cz/en/aion-2-ludra-boss-guide/" target="_blank" rel="noopener">Party setup and wipes ↗</a></div>
+      </div>
+    </details>
+  </section>
+
+  <footer>Resets: daily 07:00 UTC, weekly Wednesday 07:00 UTC (server 16:00). Checks clear themselves at each reset. Updated for Global Season 2 (16 Dec 2026 – 10 Mar 2027) from the patch notes and community guides. Dates and Combat Power marked "planned" are NCSOFT's plans and can change; menu names can differ slightly in game. <span id="syncNote"></span></footer>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script>
 (() => {
 const DAY = 864e5, WEEK = 7*DAY;
-const SEASON_ANCHOR = Date.UTC(2026,8,30,7); // 30 Sep 2026 07:00 UTC = Season 1 start, Sanctum of Loathing week
-const SEASON_END = Date.UTC(2026,11,16,7);
+const SEASON_START = Date.UTC(2026,11,16,7); // Season 2 starts with the 16 Dec 2026 maintenance
+const SEASON_END = Date.UTC(2027,2,10,7);      // ...and ends with the 10 Mar 2027 maintenance (CET)
+/* Season 2 roadmap for Global (CET maintenance days). plan:true = NCSOFT's planned numbers */
+const ROADMAP = [
+  {at:Date.UTC(2026,11,23,7), what:"Dying Dramata's Nest", how:"Expedition · 180k / 220k CP"},
+  {at:Date.UTC(2026,11,30,7), what:"Middle Abyss + Abyss Outland", how:"about 200k CP · Outland Lv 45", plan:true},
+  {at:Date.UTC(2027,0,13,7), what:"Hall of Illusion, Brooch slot, Housing", how:"Expedition · 200k / 220k CP", plan:true},
+  {at:Date.UTC(2027,0,20,7), what:"Azure Breath Island", how:"Expedition · 200k / 220k CP", plan:true},
+  {at:Date.UTC(2027,0,27,7), what:"Chalice of Muspel", how:"10-player Sanctuary · 280k / 320k / 360k CP", plan:true},
+  {at:Date.UTC(2027,1,3,7), what:"Mirror of Scarlet Desire", how:"Transcendence · 240k / 270k / 300k CP", plan:true}
+];
 
 const BASE = [
   {id:"duty", t:"d", name:"Duty Missions", max:1, note:"Journal → Duty"},
-  {id:"attend", t:"d", name:"Attendance check-in", max:1, note:"Daily login reward"},
-  {id:"nightmare", t:"d", name:"Nightmare bosses", max:2, note:"+2 attempts a day, banks up to 14"},
-  {id:"odyle", t:"d", name:"Spend Odyle Energy", max:1, note:"Claim reward cubes in Expedition / Transcendence"},
-  {id:"conquest", t:"d", name:"Expedition: Conquest", max:1, note:"Reward charges bank up to 21"},
-  {id:"transc", t:"d", name:"Transcendence", max:2, note:"1 charge every 12 h, banks up to 14"},
-  {id:"shugo", t:"d", name:"Shugo Festival keys", max:3, note:"Event every hour at :00"},
+  {id:"attend", t:"d", name:"Attendance check-in", max:1, note:"Season 2 attendance runs to 10 Mar"},
+  {id:"nightmare", t:"d", name:"Nightmare bosses", max:2, note:"+2 attempts a day, banks up to 14 · Layer II is open"},
+  {id:"odyle", t:"d", name:"Spend Odyle Energy", max:1, note:"Up to 20 unclaimed cubes now · don't sit at the cap"},
+  {id:"conquest", t:"d", name:"Expedition: Conquest", max:1, note:"Reward charges bank up to 21 · new: Cradle of Nihility"},
+  {id:"transc", t:"d", name:"Transcendence", max:2, note:"1 charge every 12 h, banks up to 14 · new: Submerged Life Temple"},
+  {id:"shugo", t:"d", name:"Shugo Festival keys", max:2, note:"Every hour at :00 · 2 keys a day now, rewards ×1.5"},
   {id:"invasion", t:"d", name:"Dimensional Invasion key", max:1, note:"Event every hour at :30"},
-  {id:"ascension", t:"w", name:"Ascension Trial", max:3, note:"Per character, does not carry over"},
-  {id:"fissure", t:"w", name:"Daily Dungeon: Unknown Fissure", max:14, note:"Shared per server · about 2 a day"},
+  {id:"ascension", t:"w", name:"Ascension Trial", max:3, note:"Now 3 a week per server, shared by all your characters"},
+  {id:"fissure", t:"w", name:"Daily Dungeon: Unknown Fissure", max:14, note:"Shared per server · Growth Dungeon tab"},
   {id:"exploration", t:"w", name:"Expedition: Exploration", max:7, note:"7 reward counts per Expedition dungeon"},
-  {id:"raid", t:"w", name:"Sanctuary Raid", max:1, note:"Weekly reward attempts"},
+  {id:"raid", t:"w", name:"Sanctuary: Ludra", max:1, note:"8 Sanctuary Points fill the guaranteed reward"},
   {id:"subjugation", t:"w", name:"Subjugation tickets", max:1, note:"Refill to cap on Wednesday"},
-  {id:"abyss", t:"w", name:"Abyss time", max:1, note:"7 h per layer, resets weekly"},
-  {id:"battlefield", t:"w", name:"Battlefield weekly wins", max:1, note:"PvP weekly rewards"},
-  {id:"shops", t:"w", name:"Weekly shops & command scrolls", max:1, note:"Unused purchase limits are lost"},
-  {id:"pass", t:"w", name:"Daeva Pass weekly EXP", max:1, note:"Top up to the weekly limit"},
-  {id:"season", t:"w", name:"Season Mission points", max:1, note:"Paid out at the weekly reset"}
+  {id:"abyss", t:"w", name:"Abyss time", max:1, note:"Season 2: 1 h base per layer + Rift Stones"},
+  {id:"fieldboss", t:"w", name:"Clash with the Mighty", max:5, note:"Season mission: named field bosses, 1–5 kills"},
+  {id:"battlefield", t:"w", name:"Battlefield & Arena weekly", max:1, note:"New Stormslumber Snowfield · weekly ranking rewards"},
+  {id:"shops", t:"w", name:"Weekly shops & command scrolls", max:1, note:"Rift Stones, Fissure tickets, Season 2 shop"},
+  {id:"pass", t:"w", name:"Daeva Pass weekly EXP", max:1, note:"New Tide (to 10 Mar) · AION's Call (to 13 Jan)"},
+  {id:"season", t:"w", name:"Season Mission points", max:1, note:"Season 2 Oath Coins · paid at the weekly reset"}
 ];
 
 /* Quick info per task: what / where (UI path as chips) / unlock / tips / more (how to get extra) */
@@ -562,95 +827,103 @@ const G = {
   checklist:["Every reset and cap (metabot.gg)","https://metabot.gg/en/aion-2/guides/daily-weekly-checklist"],
   duty:["Duty Missions guide (allthings.how)","https://allthings.how/?p=260416"],
   odyle:["Odyle Energy guide (gamesfuze)","https://gamesfuze.com/guides/aion-2-how-to-get-odyle-energy-and-where-to-spend-it/"],
-  asc:["Ascension Trial guide (gamesfuze)","https://gamesfuze.com/guides/aion-2-ascension-trial-guide/"],
   shugo:["Shugo Festival guide (mobalytics)","https://mobalytics.gg/gamebase/guides/aion-2-shugo-festival"],
   inv:["Event schedule & timers (allthings.how)","https://allthings.how/?p=265177"],
   dung:["Dungeon types (thegameswiki)","https://thegameswiki.com/aion-2/wiki/dungeons"],
-  season:["Season 1 & Nightmare bosses (wikily.gg)","https://wikily.gg/aion-2/season-1"],
-  reset:["Weekly reset shopping (allthings.how)","https://allthings.how/?p=247726"]
+  reset:["Weekly reset shopping (allthings.how)","https://allthings.how/?p=247726"],
+  s2:["Season 2 patch notes, 16 Dec (shugo.gg)","https://shugo.gg/news/global-patch-notes-2026-12-16"],
+  s2guide:["Season 2 guide (metabot.gg)","https://metabot.gg/en/aion-2/guides/season-2-guide"],
+  roadmap:["Season 2 roadmap (shugo.gg)","https://shugo.gg/news/global-season-2-preview"],
+  nm:["Nightmare bosses by layer (aion2.gg)","https://aion2.gg/database/dungeons/nightmare"],
+  cradle:["Cradle of Nihility guide (gamerstogether)","https://gamerstogether.cz/en/aion-2-cradle-of-nihility/"],
+  temple:["Submerged Life Temple guide (gamerstogether)","https://gamerstogether.cz/en/aion-2-submerged-life-temple/"]
 };
 const INFO = {
   duty:{what:"Bounty-style missions. You pick up to 5 per day for the whole account, not per character. Slot 1 is a guaranteed reward, slots 2–5 are chance-based.",
     where:["J","Duty tab","Missions"],
     unlock:"Level 45, your faction's Episode quest (Draupnir for Elyos, Forgotten Commander for Asmodians), then your first visit to the Abyss.",
-    tips:["Priority rewards: Soul Crystals, Odyle Energy, Nightmare / Ascension Trial tickets, then Kina.","You can reroll missions for Kina, up to 10 times a day, to fish for better rewards."], links:[G.duty]},
+    tips:["Priority rewards: Soul Crystals, Odyle Energy, Nightmare tickets, then Kina.","You can reroll missions for Kina, up to 10 times a day, to fish for better rewards."], links:[G.duty]},
   attend:{what:"Daily login rewards. They refresh at the daily reset, so claim them every day you play.",
-    where:["Pops up on login"], tips:["Attendance and event rewards sometimes include Odyle Energy items."], links:[G.inv]},
-  nightmare:{what:"A solo boss ladder. Season 1 has 7 bosses in Dream Layer I, each with several tiers. An attempt is only used up when you clear the boss.",
+    where:["Pops up on login"],
+    tips:["Season 2 celebration attendance runs until 10 Mar 2027.","Holiday events: Blessings upon Atreia until 30 Dec, A Joyous Winter until 6 Jan, Record of Second Journey until 20 Jan."], links:[G.s2]},
+  nightmare:{what:"A solo boss ladder. Each boss has 10 challenge levels. An attempt is only used up when you clear the boss.",
     where:["Main menu","Content","Nightmare"],
-    tips:["+2 attempts a day, banking up to 14, so you lose nothing by skipping a day (just don't leave it full for a week).","A clear also gives the rewards of all lower tiers you skipped.","Rewards: Phantasmal Fragments, spent in the Nightmare shop."],
-    more:["Nightmare Dungeon Challenge Ticket gives +1 attempt (a Duty Mission reward)."], links:[G.season,G.checklist]},
-  odyle:{what:"A PvE energy you spend to open the Reward Cube at the end of Expedition, Transcendence and Sanctuary runs. A normal cube costs about 40. Some Hard dungeons also cost 40–60 to enter.",
+    tips:["Season 2 opens Layer II: Mutated Ulgorn, Soulreaper Rathman, Sharp Aulak and Sealed Sura first, then Enraged Reda and Warden Santras, then Kaisinel's Illusion.","Layer II suggested item levels run from about 2,500 to 3,950. Nightmare still goes by item level, not Combat Power.","In Layer I you can now pick any challenge level straight away.","Solo buff: half of your back-attack damage bonus now also applies from the front. Clerics get +15% PvE damage here.","+2 attempts a day, banking up to 14. Weekly ranking rewards now include Nightmare."],
+    more:["Nightmare Dungeon Challenge Ticket gives +1 attempt (a Duty Mission reward)."], links:[G.nm,G.s2]},
+  odyle:{what:"A PvE energy you spend to open the Reward Cube at the end of Expedition, Transcendence and Sanctuary runs.",
     where:["Shown after a clear","Reward Cube"],
-    tips:["It regenerates on its own but stops at the cap, so a full bar is wasted regen.","You can skip a cube to save energy for a better dungeon. You only have 10 skipped cubes per week, though. After that Expedition and Transcendence are locked until Wednesday."],
-    more:["Duty Missions: Small Odyle Energy (+10) and Hidden Cube keys. Reroll missions to target them.","Hidden cubes on the field maps.","Daeva Pass rewards.","Attendance, events and limited-time rewards.","Substance Morph crafting (limited crafts per character and per server).","Shops that stock Odyle Energy items, some with weekly limits.","Sprout Badge: running dungeons with new or returning players."], links:[G.odyle]},
+    tips:["It regenerates on its own but stops at the cap, so a full bar is wasted regen.","Unclaimed cubes you can keep: 10 → 20.","With Membership a cube now takes 2 charges at a time, without it 1 (the boost event is over).","Odyle can no longer be gathered in Expeditions. It comes from the Odyle Energy Cube instead (not in Exploration).","The recipe that turned Odyle Energy into Kina is gone."],
+    more:["Duty Missions: Small Odyle Energy and Hidden Cube keys. Reroll missions to target them.","Hidden Cubes on the field maps (back to normal spawn rate; Large Hidden Cubes are gone).","Sprout Badge: 2 Small Odyle Energy of Gratitude per qualifying dungeon, up to 14 a week (new accounts under 220k CP).","Wind Breeze merchant Odyle Energy now lasts four weeks, then renews.","Daeva Pass, attendance and event rewards.","Substance Morph crafting (limited crafts per character and per server)."], links:[G.odyle,G.s2]},
   conquest:{what:"5-player Expedition dungeons. Conquest is the gear-farming mode: clear the dungeon and open its cube with Odyle Energy.",
     where:["Expedition window","Pick a dungeon","Conquest"],
-    unlock:"Level 45+, with an item level requirement per dungeon.",
-    tips:["Reward charges: +1 every 8 h, banking up to 21.","Final-boss kills are capped at 35 a week."], links:[G.dung,G.checklist]},
-  transc:{what:"5-player stage-based dungeons and the main source of Arcana. A higher stage needs a higher item level.",
+    unlock:"Since Season 2, entry checks Combat Power instead of item level.",
+    tips:["New: Cradle of Nihility (180k / 220k CP). It drops Afflicted Bakarma weapons and accessories (iL 98), the first Heroic Ancient Spirit pieces (iL 110) and a Marchutan Fragment every run.","Dying Dramata's Nest opens 23 Dec at the same 180k / 220k CP.","Normal and Hard of a dungeon now share guaranteed reward points.","Tier 1–3 Hard no longer guarantees weapons and guards. Equipment Exchange Vouchers became Substance Change Vouchers.","Ariel Fragments now also drop in Tier 1–3 Exploration and Normal.","Reward charges: +1 every 8 h, banking up to 21."], links:[G.cradle,G.s2]},
+  transc:{what:"5-player stage-based dungeons and the only source of Arcana. A higher stage needs more Combat Power.",
     where:["Expedition window","Transcendence","Pick a stage"],
-    unlock:"Item level 1,600 or more in the Global client.",
-    tips:["Reward charges: +1 every 12 h, banking up to 14.","28 final-boss kills per week."],
-    more:["Transcendence Dungeon Challenge Ticket gives +1 reward charge."], links:[G.dung,G.checklist]},
+    unlock:"Since Season 2, entry checks Combat Power instead of item level.",
+    tips:["New: Submerged Life Temple, stages at 180k / 210k / 240k CP. It's the only source of the new Arcana sets (Punishing Overture, Protected Soul, Indomitable Dedication), Epic and Unique only.","The new sets add a sixth Arcana slot, Scales. Any card beats an empty slot.","Deus Research Base and Shattered Arkanis now have 2 stages (60k and 100k CP). Stage 1 gives bound Kina.","Time limit is now 1 hour. All stages of a dungeon share guaranteed reward points.","Reward charges: +1 every 12 h, banking up to 14."],
+    more:["Transcendence Dungeon Challenge Ticket gives +1 reward charge.","Mirror of Scarlet Desire (new Unique Arcana) is planned for 3 Feb."], links:[G.temple,G.s2]},
   shugo:{what:"Hourly mini-games. After each game you pick reward cards with Reward Keys and earn Centuryroot Tokens for the festival shop.",
     where:["Main menu","Content","Shugo Festival"],
     unlock:"Level 10 and the quest Visions in Smoke (Elyos) or Urgent Pursuit (Asmodian).",
-    tips:["Starts every hour at :00. Within the 3-minute countdown, click the timer next to the minimap and choose a game.","Keys are shared by every character on the server, so use them on one character.","You can play without keys, but you won't get the reward picks."],
-    more:["Festival shop (Centuryroot Tokens): Daevanion Crystals, Soul Crystals, Stigma Shards, cosmetics. Some limits are monthly."], links:[G.shugo]},
+    tips:["Season 2: keys recharge 2 a day instead of 3, but every reward is 1.5× bigger.","New games: On Thin Ice and Nyerk Shooter. Defend Shugo Merchants was removed.","Starts every hour at :00. Within the 3-minute countdown, click the timer next to the minimap and choose a game.","Keys are shared by every character on the server, so use them on one character."],
+    more:["Festival shop: Radiant Odyle now costs 250 tokens (was 1,000), 3 a week per server.","Stigma Shard limit rose from 50 to 70 per character."], links:[G.shugo,G.s2]},
   invasion:{what:"A 3-minute arena event, scored on damage and kills, with a big boss at the end. Top places pull more loot cards.",
     where:["Timer icon by minimap","Pick the event"],
     tips:["Every hour at :30.","1 key a day, banking up to 7. A key is only used when you flip cards in the Monster Cube.","You can't join while you're inside a Spacetime Rift."], links:[G.inv]},
   ascension:{what:"A solo dungeon: clear three rooms, then fight the boss. Score and difficulty decide the rewards.",
-    where:["Main menu","Content","Ascension Trial"],
-    unlock:"Level 45. Difficulties by item level: Easy 1,000, Normal 1,500, Hard 2,000, Challenge 2,500, Insane 3,000, Hell 3,500, Doom 4,000.",
-    tips:["Only one trial is open each week: Nightmare Altar and Sanctum of Loathing alternate.","An entry is used when you go in, so be ready before you enter.","Rewards: Enhance Stones, Amplify Stone Fragments, Ascension Binding Chest, Growth Pet Chest."],
-    more:["Ascension Trial Challenge Ticket gives +1 entry (a Duty Mission reward)."], links:[G.asc]},
+    where:["Main menu","Content","Growth Dungeon","Ascension Trial"],
+    unlock:"Level 45. Since Season 2 the difficulties check Combat Power; NCSOFT hasn't published the numbers, so read them in the entry panel.",
+    tips:["Season 2: 3 runs a week per server instead of per character, with bigger rewards. Spend them on your main.","It moved to the Growth Dungeon tab (the former Daily Dungeon tab). Old tickets were merged.","An entry is used when you go in, and dying loses the reward, so be ready before you enter.","Ascension Trial season missions were removed."],
+    more:["Ascension Trial Challenge Ticket gives +1 entry."], links:[G.s2]},
   fissure:{what:"The \"daily\" dungeon. Despite the name, it's a weekly pool of 14 entries shared by every character on the server. Runs are score-based and give enhancement materials.",
-    where:["Unknown Fissure menu","Daeva Bio-Research Base"],
+    where:["Growth Dungeon tab","Unknown Fissure"],
     tips:["About 2 runs a day uses the full pool by Wednesday.","Alts use the same pool, so spend it on your main."],
-    more:["Unknown Fissure Challenge Ticket gives +1 entry."], links:[G.checklist,G.dung]},
+    more:["Unknown Fissure Challenge Ticket gives +1 entry.","Wind Breeze merchants: Instant Clear Tickets went from 14 to 28 a week per server."], links:[G.checklist,G.s2]},
   exploration:{what:"The weekly reward mode of Expedition dungeons. Each dungeon has 7 reward counts per week.",
     where:["Expedition window","Pick a dungeon","Exploration"],
-    tips:["Examples: Krao Cave, Urugugu Canyon, Draupnir.","Counts don't carry over. The weekly reset sets them back to 7."], links:[G.dung,G.checklist]},
-  raid:{what:"Large group raids. Each raid has its own weekly limit on boss kills.",
+    tips:["Cradle of Nihility Exploration needs 180k CP. Krao Cave, Urugugu Canyon and Fire Temple Exploration have no CP gate.","Tier 1–3 Exploration now drops Ariel Fragments too.","Counts don't carry over. The weekly reset sets them back to 7."], links:[G.s2,G.checklist]},
+  raid:{what:"10-player Sanctuary raids. Season 2 has Abyssal Forge: Ludra now and Chalice of Muspel from 27 Jan.",
     where:["Expedition window","Sanctuary"],
-    tips:["4 attempts per raid. Abyssal Forge: Ludra allows 1 final-boss kill per week; Corroded Decontamination Facility and Chalice of Muspel allow 2 each.","Cubes here also cost Odyle Energy."], links:[G.dung,G.checklist]},
+    tips:["Easy, Normal and Hard share one guaranteed reward: 8 Sanctuary Points. A cube gives 1 on Easy, 2 on Normal and 4 on Hard, doubled with Membership.","The guaranteed reward also gives 3 Substance Exchange Vouchers. 3 vouchers + 5,000,000 Kina make Ludra's Bracelet.","Ludra Easy has no Frenzy timer.","Cubes here also cost Odyle Energy."], links:[G.s2,G.roadmap]},
   subjugation:{what:"4-player dungeons that use weekly tickets.",
-    tips:["3 tickets a week, refilled to 3 on Wednesday, so unused ones are lost."], links:[G.checklist]},
+    tips:["3 tickets a week, refilled to 3 on Wednesday, so unused ones are lost.","The Season 2 notes don't mention Subjugation, so it should work as before."], links:[G.checklist]},
   abyss:{what:"Reshanta, the PvPvE zone, with Abyss Points, field bosses and rifts. It runs on a weekly time budget.",
-    where:["Abyss portal","Lower / Middle / Upper Reshanta"],
-    unlock:"Level 45, the Episode quest, and Gear Score 1,000.",
-    tips:["7 h per layer per week. The timer only runs while you're inside.","Spend Abyss Points in the Abyss Trade Shop before the reset. Potential Stone: Abyss costs 25,000 AP."], links:[G.checklist,G.reset]},
+    where:["Abyss portal","Lower / Outer Abyss"],
+    unlock:"Level 45 and the Episode quest. The Middle Abyss is planned for 30 Dec at about 200k CP.",
+    tips:["Season 2: base time in the Lower and Outer Abyss is 1 hour per character per week. The timer only runs while you're inside.","More time: Rift Stones from the Wind Breeze merchant, 6 Lower and 2 Outer per server per week, 10,000 Kina each, usable until 13 Jan.","Abyss Corridors are now entered from your faction's stronghold. An Artifact Siege gives 2 keys per corridor captured and 1 per corridor lost.","Abyss rankings run in two halves: 16 Dec–27 Jan and 27 Jan–10 Mar. Ranks need fewer points now.","Servers were re-paired for the Abyss and Spacetime Rifts."], links:[G.s2,G.reset]},
+  fieldboss:{what:"New weekly Season Mission: defeat named field bosses. Each kill tier (1 to 5) pays Season 2 Oath Coins and Sync Stones.",
+    where:["Season Mission","Weekly"],
+    tips:["Field bosses also drop more Painting Fragments in Season 2.","Sync Stones work on both Unique and Heroic gear, 100% success."], links:[G.s2]},
   battlefield:{what:"Equalized PvP: your gear is normalized, so it's about skill. Wins count toward weekly rewards.",
-    tips:["Optional for PvE players, but the weekly rewards are worth it.","Win counts are per character, so it's good content for alts."], links:[G.checklist]},
+    tips:["New battleground: Stormslumber Snowfield (capture the flag) replaced Odyle Shard Cradle.","Weekly ranking rewards were added for Arena of Solitude, Arena of Cooperation, the Abyss, Transcendence and Nightmare. They pay out after each weekly maintenance.","Win counts are per character, so it's good content for alts."], links:[G.s2,G.s2guide]},
   shops:{what:"Vendors with weekly purchase limits. An unused limit is lost at the reset.",
-    where:["Command Merchant","Capital or Abyss"],
-    tips:["Duty Commands: buy the scrolls from the Command Merchant for Kina (up to 20 a week). You can finish the quests later, but the purchase limit resets.","Check the Abyss Trade Shop, the Nightmare shop and general vendors for Odyle Energy and enhancement items."], links:[G.reset]},
+    where:["Command Merchant","Wind Breeze Merchant","Season Shop"],
+    tips:["Duty Commands: buy the scrolls from the Command Merchant for Kina. The Outer Abyss Command Merchant sells 12 per server.","Wind Breeze merchants: Abyss Rift Stones (6 Lower, 2 Outer per server) and Unknown Fissure Instant Clear Tickets (28 per server).","Season 2 shop (Oath Coin: Season 2) limits per server: Wrathful Curse 5, Rampaging Fearsome Mind 5, Transfer Stone (Heroic) 2, Tuning Stone 30.","Winter's Blessing: 5 Snowflake Crystals make a Hidden Cube key, 2 a week per server."], links:[G.s2,G.reset]},
   pass:{what:"The season pass. Pass EXP is capped per week, so top it up to the limit before Wednesday.",
-    tips:["Season 1 weekly limit: 50,000 pass EXP.","Rewards include Odyle Energy items."], links:[G.checklist]},
+    tips:["New Tide (Premium, 1,500 Quna) runs until 10 Mar. AION's Call (1,000 Quna) ends 13 Jan.","The Season 1 passes ended at the 16 Dec maintenance; unclaimed rewards came by mail. Pass Shop Coins started from zero."], links:[G.s2guide]},
   season:{what:"Season Mission points. Weekly rewards pay out based on your points at the reset, then the points start over.",
-    tips:["Season 1 runs until 16 Dec 2026."], links:[G.season,G.checklist]}
+    tips:["Season 2 runs until the 10 Mar 2027 maintenance.","Season 1 Oath Coins and dated items were removed. Oath Coin: Season 2 lasts until 10 Mar."], links:[G.s2,G.s2guide]}
 };
 
-/* Entry requirements on the Global client. min = badge on the row, rows = detail list in the info panel */
-G.dlist = ["Dungeon list & item levels (metabot.gg)","https://metabot.gg/en/aion-2/guides/dungeon-guide"];
-G.ludra = ["Ludra raid return (timesaver.gg)","https://timesaver.gg/blog/aion-2-ludra-raid"];
+/* Entry requirements on the Global client, Season 2. min = badge on the row, rows = detail list in the info panel */
+G.cp = ["Combat Power gates (aion.nerfplz.com)","https://aion.nerfplz.com/gear-score/combat-power/"];
 const REQ = {
   duty:{min:"Lv 45", rows:[["Character level","45"],["Also needed","Episode quest + first Abyss visit"]]},
-  nightmare:{min:"Lv 45", rows:[["Character level","45 (attempts start at 45)"],["Item level","None published. Boss tiers get harder; pick the tier your gear can clear"]]},
-  conquest:{min:"iL 700", rows:[["Krao Cave","Lv 45 · iL 700"],["Draupnir","Lv 45 · iL 700"],["Urugugu Canyon","Lv 45 · iL 1,400"],["Vakron Sky Island","Lv 45 · iL 1,400"],["Fire Temple","Lv 45 · iL 2,100"],["Ferocious Horn Den","Lv 45 · iL 2,100"]], src:G.dlist},
-  transc:{min:"iL 1,600", rows:[["Stage ★1","iL 1,600 (Lv 45)"],["Stage ★2","iL 1,900"],["Stage ★3","iL 2,200"],["Stage ★4","iL 2,500"]], src:G.dlist},
+  nightmare:{min:"Lv 45", rows:[["Character level","45"],["Layer I","suggested iL from 1,000"],["Layer II","suggested iL 2,500–3,950"],["Combat Power","Not checked; it's by item level"]], src:G.nm},
+  conquest:{min:"40k CP", rows:[["Krao Cave","40k · Hard 120k"],["Draupnir","40k · Hard 120k"],["Urugugu Canyon","60k · Hard 120k"],["Vakron Sky Island","60k · Hard 120k"],["Fire Temple","80k + iL 2,100 (known issue) · Hard 120k"],["Ferocious Horn Den","80k · Hard 120k"],["Cradle of Nihility","180k · Hard 220k"],["Dying Dramata's Nest (23 Dec)","180k · Hard 220k"]], src:G.s2},
+  transc:{min:"60k CP", rows:[["Deus Research Base","★1 60k · ★2 100k"],["Shattered Arkanis","★1 60k · ★2 100k"],["Submerged Life Temple","★1 180k · ★2 210k · ★3 240k"],["Mirror of Scarlet Desire (3 Feb, planned)","240k · 270k · 300k"]], src:G.s2},
   shugo:{min:"Lv 10", rows:[["Character level","10 + intro quest"]]},
-  ascension:{min:"iL 1,000", rows:[["Easy","iL 1,000"],["Normal","iL 1,500"],["Hard","iL 2,000"],["Challenge","iL 2,500"],["Insane","iL 3,000"],["Hell","iL 3,500"],["Doom (some trials)","iL 4,000"],["Character level","45"]], src:G.dlist},
-  fissure:{min:"Lv 30", rows:[["Character level","30"],["Item level","No minimum listed"]], src:G.dlist},
-  exploration:{min:"iL 200", rows:[["Krao Cave","Lv 20 · iL 200"],["Urugugu Canyon","Lv 28 · iL 300"],["Fire Temple","Lv 35 · iL 500"],["Draupnir","Lv 45 · iL 700"],["Vakron Sky Island","Lv 45 · iL 1,400"],["Ferocious Horn Den","Lv 45 · iL 2,100"]], src:G.dlist},
-  raid:{min:"iL 2,800", rows:[["Abyssal Forge: Ludra · Normal","iL 2,800 (Lv 45)"],["Abyssal Forge: Ludra · Hard","iL 3,000"],["Status","Ludra returns on Global on Wed 4 Nov 2026"]], src:G.ludra},
-  subjugation:{min:"iL 1,000", rows:[["Easy","iL 1,000"],["Normal","iL 1,500"],["Hard","iL 2,000"],["Extreme","iL 2,500"],["Despair","iL 3,000"],["Hell","iL 3,500"],["Character level","45"]], src:G.dlist},
-  abyss:{min:"Lv 45", rows:[["Character level","45 + Episode quest"],["Gear Score","1,000"]]}
+  ascension:{min:"Lv 45", rows:[["Character level","45"],["Combat Power","Checked per difficulty; numbers not published"]], src:G.cp},
+  fissure:{min:"Lv 30", rows:[["Character level","30"],["Combat Power","No gate listed"]], src:G.checklist},
+  exploration:{min:"Lv 20", rows:[["Krao Cave","No CP gate (Lv 20)"],["Urugugu Canyon","No CP gate (Lv 28)"],["Fire Temple","No CP gate (Lv 35)"],["Draupnir","40k"],["Vakron Sky Island","60k"],["Ferocious Horn Den","80k"],["Cradle of Nihility","180k"]], src:G.s2},
+  raid:{min:"160k CP", rows:[["Ludra · Easy","160k (client data)"],["Ludra · Normal","180k (client data)"],["Ludra · Hard","200k (client data)"],["Chalice of Muspel (27 Jan, planned)","280k · 320k · 360k"]], src:G.s2guide},
+  subjugation:{min:"Lv 45", rows:[["Character level","45"],["Difficulties","Season 2 gates not published; check the entry panel"]]},
+  abyss:{min:"Lv 45", rows:[["Lower / Outer Abyss","Lv 45 + Episode quest"],["Middle Abyss (30 Dec, planned)","about 200k CP"],["Abyss Outland (30 Dec)","Lv 45, equalized stats"]], src:G.roadmap},
+  fieldboss:{min:"Lv 45", rows:[["Character level","45"]]}
 };
 
-const DEF = () => ({v:1, checks:{}, rem:{}, hidden:[], maxOv:{}, custom:[], warn:{d:true,dh:2,w:true,wh:12}, sound:true, ilvl:"", updatedAt:0});
+const DEF = () => ({v:1, checks:{}, rem:{}, hidden:[], maxOv:{}, custom:[], warn:{d:true,dh:2,w:true,wh:12}, sound:true, ilvl:"", cp:"", updatedAt:0});
 let S = DEF();
 const LS = "aion2-tracker-v1", LSF = "aion2-fired-v1";
 try { const r = localStorage.getItem(LS); if (r) S = Object.assign(DEF(), JSON.parse(r)); } catch(e){}
@@ -698,7 +971,7 @@ async function initSync(){
         S = Object.assign(DEF(), JSON.parse(JSON.stringify(remote)));
         try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e){}
         render();
-        if (document.activeElement!==$("myIlvl")) $("myIlvl").value = S.ilvl || "";
+        if (document.activeElement!==$("myCp")) $("myCp").value = S.cp || "";
         renderStages(); bindSettings();
       } else if (first && (!remote || (remote.updatedAt||0) < (S.updatedAt||0)) && S.updatedAt) {
         save();
@@ -762,6 +1035,8 @@ function infoHTML(t){
   const links = (I.links||[]).concat(R&&R.src&&!(I.links||[]).includes(R.src)?[R.src]:[]);
   if (t.id==="conquest"||t.id==="exploration") links.unshift(["Conquest bosses ↓","#cheatsheet",1]);
   if (t.id==="transc") links.unshift(["Transcendence bosses ↓","#transcendence-bosses",1]);
+  if (t.id==="shops") links.unshift(["What to buy first ↓","#shop-priorities",1]);
+  if (t.id==="raid") links.unshift(["Ludra cheatsheet ↓","#ludra",1]);
   if (links.length) h += '<div class="links">'+links.map(l=>l[2]?'<a href="'+l[1]+'">'+esc(l[0])+'</a>':'<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>').join("")+'</div>';
   return h + '</div>';
 }
@@ -793,18 +1068,24 @@ function tick(){
   $("wT").textContent = fmtLeft(wNext-now,true);
   $("dSub").textContent = "Next: " + localFmt.format(dNext) + " your time";
   $("wSub").textContent = "Next: " + localFmt.format(wNext) + " your time";
-  // rotation
-  const ws = weeklyStart(now);
-  if (ws < SEASON_END && ws >= SEASON_ANCHOR) {
-    const idx = Math.round((ws-SEASON_ANCHOR)/WEEK);
-    const cur = idx%2===0 ? "Sanctum of Loathing" : "Nightmare Altar", nxt = idx%2===0 ? "Nightmare Altar" : "Sanctum of Loathing";
-    $("rotation").innerHTML = "Ascension Trial this week: <b>"+cur+"</b> <span class='note'>· next week "+nxt+"</span>";
-    $("rotation").hidden = false;
-  } else $("rotation").hidden = true;
+  // season banner
+  const bn = seasonBanner(now);
+  if (bn !== tick.lastBanner) { $("rotation").innerHTML = bn; $("rotation").hidden = !bn; tick.lastBanner = bn; }
   // a reset happened while open → re-render to clear checks
   if (tick.lastD && tick.lastD !== dailyStart(now)) render();
   tick.lastD = dailyStart(now);
   checkReminders(now);
+}
+
+const dateFmt = new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short"});
+function seasonBanner(now){
+  if (now < SEASON_START) return "";
+  if (now >= SEASON_END) return "<span>Season 2 has ended. Some info here may be out of date.</span>";
+  const days = Math.ceil((SEASON_END-now)/DAY);
+  const next = ROADMAP.filter(r => r.at > now).slice(0,3);
+  let h = "<span><b>Season 2</b> · ends "+dateFmt.format(SEASON_END)+" ("+days+" days left)</span>";
+  if (next.length) h += "<div class='soon'>"+next.map((r,i)=>"<span>"+(i===0?"Next: ":"")+dateFmt.format(r.at)+" <b>"+esc(r.what)+"</b> · "+esc(r.how)+(r.plan?" <span class='pl'>planned</span>":"")+"</span>").join("")+"</div>";
+  return h;
 }
 
 /* ---------- reminders ---------- */
@@ -858,59 +1139,55 @@ function checkReminders(now){
 }
 
 /* ---------- gear route ---------- */
-const STAGES = [
-  {from:0,to:1000,title:"Fresh 45",
-   run:["Main story to level 45 for the Spiritforged Weapon","Your faction's district quests and sealed dungeons in your home region","Krao Cave and Draupnir"],
-   up:["Spiritforged Weapon to +10","Two Clash Runes (40 iL each), both to +1 and stop there","Belt and Amulet from Rare to Epic with Substance Morph","Spend every Daevanion Crystal (+1 iL each)","Other quest gear only to +5"],
-   warn:"Clash Runes: only +1 is guaranteed. From +2 a failed attempt destroys the rune (+2 80%, +3 66%, +4 50%, +5 33%, down to 10% for +10). Sealed dungeons in the enemy faction's region don't give the same Daevanion rewards.",
-   unlock:"1,000: the Abyss and Ascension Trial Easy"},
-  {from:1000,to:1400,title:"Abyss opens",
-   run:["Abyss (Lower Reshanta)","All remaining regional quests and sealed dungeons","Stronghold scrolls"],
-   up:["Claim the Spiritforged Guard and take it to +10","Quest armor set to +5","Belt and Amulet to Unique; bracelets to +10","Manastones in weapon, guard and armor; Soulstones in accessories","Abyss Monolith feathers; Daevanion Crystals from the Nightmare and Shugo shops"],
-   warn:"Save Odyle Energy. Spending it on Draupnir before 1,400 is the most common waste.",
-   unlock:"1,400: Vakron Sky Island and Urugugu Canyon Conquest"},
-  {from:1400,to:1600,title:"First real gear",
-   run:["Vakron Sky Island for iL 70 armor and the Guard path","Urugugu Canyon Conquest for the iL 70 weapon and accessories"],
-   up:["Spend saved Odyle here, on your weakest slots","Vakron Exploration: armor choice after 3 claims","Urugugu Conquest: accessory pick after 21 claims","iL 70 gear to +5, key pieces to +10"],
-   unlock:"1,600: Transcendence stage 1"},
-  {from:1600,to:1900,title:"Arcana",
-   run:["Transcendence ★1: Deus Research Base and Shattered Arkanis"],
-   up:["Fill all five Arcana slots (Common +20, Rare +40)","Craft a Chalice with Transmute using Mysterious Crystals from Ascension Trial","Prefer lines that push your main skills toward level 16"],
-   warn:"Don't farm ★1 for better cards. Once the slots are full, go back to iL 70 gear.",
-   unlock:"1,900: Transcendence stage 2"},
-  {from:1900,to:2100,title:"Epic Arcana",
-   run:["Transcendence ★2 for Epic cards (+60)","Vakron and Urugugu for missing iL 70 pieces"],
-   up:["Level Arcana cards","Improve Bracelets, Belt and Amulet","Spend new Daevanion Crystals"],
-   warn:"+12 on Vakron gear is expensive for +2 iL. Usually skip it.",
-   unlock:"2,100: Fire Temple and Ferocious Horn Den Conquest"},
-  {from:2100,to:2500,title:"iL 86 gear",
-   run:["Ferocious Horn Den: Nuakum armor and Guard (iL 86); armor choice after 3 Exploration claims","Fire Temple Conquest: weapon and accessories; pick after 28 claims","Transcendence ★3 at 2,200 for Unique cards (+80), optional"],
-   up:["Each iL 86 replacement is about +16 iL","Prefer Horn Den armor picks over the Guard","Decide early: Enraged Kromede weapon (3 Soul Binding lines) or a crafted one (5 lines)","iL 86 gear to +10, sockets filled"],
-   warn:"Check all five Arcana cards before spending big on gear. Replacing old Rare cards is a large gain.",
-   unlock:"2,500: Transcendence stage 4 and the highest Ascension Trial tier"},
-  {from:2500,to:2800,title:"Unique Arcana",
-   run:["Transcendence ★4 for Unique cards, including the Unique Chalice","Hard Krao Cave and Hard Draupnir from 2,600 (4-min enrage, 3 revives each)"],
-   up:["Arcana cards to +5","Re-engrave sockets to yellow lines (+4 each vs +1 for gray)","Long-term iL 86 gear to +15; about 11.9M Kina per piece from +10 to +15","Hard mode: Ariel Fragments, 100 make one Ariel Daevanion Crystal"],
-   warn:"Don't take every dungeon piece past +15. Save that for crafted gear.",
-   unlock:"2,800: Abyssal Forge: Ludra raid (back on Global 4 Nov)"},
-  {from:2800,to:3000,title:"Crafted endgame",
-   run:["Abyssal Forge: Ludra raid (Normal 2,800, Hard 3,000)","Hard Conquest every week for Ariel Fragments and Unique crafting materials","Transcendence ★4"],
-   up:["Craft Dragon Lord weapon and accessories (iL 94, later 102); they're the pieces worth +15 and beyond","Past +15 you need Amplify Stones (Substance Morph: Amplify Stone Fragment + Enhance Stone)","Ariel Daevanion Crystals: up to 30 per character","Polish Manastone lines on long-term pieces"],
-   unlock:"3,000: Ludra Hard"}
+const STAGES = [ /* from / to in thousands of Combat Power */
+  {from:0,to:60,title:"Fresh 45",
+   run:["Main story to 45, district quests and sealed dungeons in your home region","Krao Cave and Draupnir Normal (40k)","Growth Support (Ctrl+H): Exciting First Step from Lv 10, Taking Flight from Lv 45"],
+   up:["Spiritforged Weapon and Guard to +10","Two Clash Runes, both to +1 and stop there","Belt and Amulet up to Unique","Spend every Daevanion Crystal"],
+   warn:"Clash Runes: only +1 is guaranteed. From +2 a failed attempt destroys the rune.",
+   unlock:"60k: Urugugu Canyon and Vakron Sky Island, Transcendence ★1"},
+  {from:60,to:100,title:"First real gear",
+   run:["Vakron Sky Island and Urugugu Canyon for iL 70 gear","Deus Research Base or Shattered Arkanis ★1 to fill Arcana slots","Fire Temple and Ferocious Horn Den from 80k"],
+   up:["Fill every Arcana slot, sixth one included","iL 70 gear to +10","Manastones in every socket"],
+   unlock:"100k: Transcendence ★2"},
+  {from:100,to:120,title:"iL 86 gear",
+   run:["Fire Temple and Ferocious Horn Den for iL 86 weapon, accessories and armor","Transcendence ★2 for Epic and Unique cards"],
+   up:["Each iL 86 piece to +10","Level Arcana cards","Stigmas toward level 20"],
+   unlock:"120k: Hard mode of every Season 1 Expedition"},
+  {from:120,to:180,title:"Push to 180k",
+   run:["Hard Expeditions (120k) for Ariel Fragments and Substance Change Vouchers","Ludra from 160k (client data)","Nightmare and Ascension Trial every week"],
+   up:["All five Stigmas to 20","Main skills toward 20","Soul Binding on weapon, guard and gloves","Weapon and guard to +15","Ariel Daevanion Crystals: 100 fragments make one"],
+   warn:"Most players who stall around 150k are missing Stigma 20, skill levels, Soul Binding or +15 on weapon and guard.",
+   unlock:"180k: Cradle of Nihility, Submerged Life Temple ★1, Dying Dramata's Nest (23 Dec)"},
+  {from:180,to:220,title:"First Season 2 gear",
+   run:["Cradle of Nihility Normal: Afflicted Bakarma weapons and accessories (iL 98), Ancient Spirit Heroic pieces (iL 110) on Conquest","Submerged Life Temple ★1, then ★2 at 210k, for the new Arcana sets","Dying Dramata's Nest from 23 Dec","Middle Abyss (30 Dec), Hall of Illusion (13 Jan) and Azure Breath Island (20 Jan) at about 200k"],
+   up:["Marchutan Fragments drop every Cradle run; turn them into Marchutan Daevanion Crystals","Swap Ancient Spirit pieces with Substance Change Vouchers: armor 10M Kina, weapon 30M Kina + 1 voucher","Fill Scales and reroll Arcana skill lines (2 Mysterious Crystals + 100k Kina each)"],
+   unlock:"220k: Cradle of Nihility and Dying Dramata's Nest Hard"},
+  {from:220,to:280,title:"Heroic crafting",
+   run:["Cradle and Nest Hard (4-min Frenzy, 3 revives each on the final boss)","Submerged Life Temple ★3 at 240k","Mirror of Scarlet Desire ★1 at 240k (3 Feb, planned)"],
+   up:["Transfer Crafting: Wise or Ebony Dragon Lord pieces into Noble or Horned Dragon Lord (Heroic, iL 118); Splendent versions (iL 126) on a 25% great success","Heroic pieces go to +20, have 5 Manastone slots and one extra Soul Binding line","2 Amplify Stones (Unique) make 1 Amplify Stone (Heroic)","One Sync Stone works on Unique and Heroic, 100% success"],
+   warn:"Superior Transfer can lower levels. Read the transfer window before you confirm.",
+   unlock:"280k: Chalice of Muspel Easy (27 Jan, planned)"},
+  {from:280,to:360,title:"Top of Season 2",
+   run:["Chalice of Muspel: 280k / 320k / 360k (planned)","Mirror of Scarlet Desire ★2 270k and ★3 300k (planned)"],
+   up:["Heroic gear toward +20","Unique Arcana from the Mirror","Finish the Marchutan board"],
+   unlock:"360k: Chalice of Muspel Hard"}
 ];
 function renderStages(){
-  const v = parseInt(S.ilvl,10);
-  const cur = isNaN(v) ? -1 : STAGES.findIndex(st => v>=st.from && v<st.to);
+  let v = parseInt(S.cp,10);
+  if (!isNaN(v) && v>0 && v<1000) v *= 1000; // "165" means 165k
+  const k = isNaN(v) ? NaN : v/1000;
+  const cur = isNaN(k) ? -1 : STAGES.findIndex(st => k>=st.from && k<st.to);
   const li = a => '<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
+  const kf = n => n===0 ? "0" : n+"k";
   $("stages").innerHTML = STAGES.map((st,i) => {
     const state = cur<0 ? "" : i<cur ? " past" : i===cur ? " now" : "";
-    return '<details class="stage'+state+'"'+(i===cur?' open':'')+'><summary><span class="sr">'+st.from.toLocaleString("en-US")+'–'+st.to.toLocaleString("en-US")+'</span><span class="st">'+esc(st.title)+'</span>'+(i===cur?'<span class="you">You are here</span>':'')+(i<cur&&cur>=0?'<span class="donechip">Done</span>':'')+'</summary>'
+    return '<details class="stage'+state+'"'+(i===cur?' open':'')+'><summary><span class="sr">'+kf(st.from)+'–'+kf(st.to)+' CP</span><span class="st">'+esc(st.title)+'</span>'+(i===cur?'<span class="you">You are here</span>':'')+(i<cur&&cur>=0?'<span class="donechip">Done</span>':'')+'</summary>'
       + '<div class="sbody"><div><span class="k">Run</span>'+li(st.run)+'</div><div><span class="k">Upgrade</span>'+li(st.up)+'</div>'
       + (st.warn?'<p class="swarn">'+esc(st.warn)+'</p>':'')
       + '<p class="sunl"><span class="k">Next unlock</span>'+esc(st.unlock)+'</p></div></details>';
   }).join("");
-  if (cur>=0) $("ilvlNote").textContent = "Next goal: "+STAGES[cur].to.toLocaleString("en-US")+" iL ("+(STAGES[cur].to-v).toLocaleString("en-US")+" to go).";
-  else if (!isNaN(v) && v>=3000) $("ilvlNote").textContent = "Past 3,000. Ludra Hard is open.";
+  if (cur>=0) $("ilvlNote").textContent = "Next goal: "+STAGES[cur].to+"k CP ("+Math.ceil(STAGES[cur].to-k)+"k to go).";
+  else if (!isNaN(k) && k>=360) $("ilvlNote").textContent = "Past 360k. Everything planned for Season 2 is open to you.";
   else $("ilvlNote").textContent = "Enter it to highlight your current stage.";
 }
 /* ---------- events ---------- */
@@ -967,9 +1244,9 @@ function askClear(){
 function resetBtn(){ $("resetBox").innerHTML = "<button class='btn danger' type='button' id='btnClear'>Uncheck everything</button>"; $("btnClear").onclick = askClear; }
 $("btnClear").onclick = askClear;
 
-$("myIlvl").value = S.ilvl || "";
-let ilvlTimer=null;
-$("myIlvl").addEventListener("input", () => { clearTimeout(ilvlTimer); ilvlTimer=setTimeout(()=>{ S.ilvl = $("myIlvl").value; save(); renderStages(); }, 500); });
+$("myCp").value = S.cp || "";
+let cpTimer=null;
+$("myCp").addEventListener("input", () => { clearTimeout(cpTimer); cpTimer=setTimeout(()=>{ S.cp = $("myCp").value; save(); renderStages(); }, 500); });
 renderStages();
 render(); tick(); setInterval(tick, 1000);
 initSync();
