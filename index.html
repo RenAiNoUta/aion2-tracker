@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aion2 Reset Tracker</title>
-<meta name="claude:search" content="A daily and weekly checklist for the MMORPG Aion 2 (Global, Season 2) with reset countdowns, tick boxes, counters and reminders, and chips to show or hide each section. It also has entry Combat Power for each dungeon, a step-by-step Combat Power route, an Arcana card guide, shop buying priorities, and boss cheat sheets for Conquest, Transcendence and the Ludra raid. Dark navy, teal and gold look; works like a game homework or dailies tracker.">
+<meta name="claude:search" content="A daily and weekly checklist for the MMORPG Aion 2 (Global, Season 2) with reset countdowns, tick boxes, counters and reminders, and chips to show or hide each section. It also has entry Combat Power for each dungeon, a step-by-step Combat Power route, an Arcana card guide, a weapon crafting tree, shop buying priorities, and boss cheat sheets for Conquest, Transcendence and the Ludra raid. Dark navy, teal and gold look; works like a game homework or dailies tracker.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23161931%22/%3E%3Cpath%20d%3D%22M8%2030c6-10%2014-14%2022-14-6%204-9%208-10%2012%204-4%209-6%2014-6-6%204-9%209-10%2014%22%20fill%3D%22none%22%20stroke%3D%22%23e3b75e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M56%2030c-6-10-14-14-22-14%206%204%209%208%2010%2012-4-4-9-6-14-6%206%204%209%209%2010%2014%22%20fill%3D%22none%22%20stroke%3D%22%23e3b75e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M20%2042l8%208%2016-18%22%20fill%3D%22none%22%20stroke%3D%22%234fd3cb%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
@@ -176,6 +176,23 @@ section.list{display:flex;flex-direction:column;gap:8px}
 .cb p{margin:0;font-size:.88rem}
 .cb .cset{font-weight:700;color:var(--accent);font-size:.95rem}
 @media (max-width:600px){.atable.sets thead{display:none}.atable.sets tr{display:grid;gap:4px;padding:10px 12px;border-bottom:1px solid var(--line)}.atable.sets tr:last-child{border-bottom:0}.atable.sets td{display:block;padding:0;border:0;white-space:normal}.atable.sets td[data-l]::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}}
+.tree{display:flex;flex-direction:column;gap:6px}
+.stage-c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px;position:relative}
+.stage-c + .stage-c::before{content:"";position:absolute;left:28px;top:-7px;width:2px;height:7px;background:var(--gold)}
+.sc-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sc-h b{font-family:var(--f-display);font-weight:400;font-size:1.12rem}
+.sc-il{font-family:var(--f-mono);font-weight:600;font-size:.86rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.forks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.fork{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
+.fork p{margin:0}
+.fork .fk-n{color:var(--muted);font-size:.84rem}
+.fork.dim{border-left-color:var(--line)}
+.fk-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.tag{font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:1px 6px;border-radius:5px;white-space:nowrap}
+.t-cheap{background:var(--gold-soft);color:var(--gold)}
+.t-safe,.t-best{background:var(--accent-soft);color:var(--accent)}
+.t-skip{background:var(--sunk);color:var(--muted)}
+.verdict{margin:0;font-size:.88rem;padding-left:12px;border-left:3px solid var(--gold)}
 ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:.9rem;max-width:78ch}
 .mech{display:grid;grid-template-columns:minmax(120px,210px) 1fr;gap:8px 16px;margin:0;padding:0 16px 14px;font-size:.9rem}
 .mech dt{font-weight:600;color:var(--accent)}
@@ -264,7 +281,7 @@ footer a{color:var(--accent)}
 
   <nav class="jump" id="secNav" aria-label="Sections to show">
     <span class="lbl">Show</span>
-    <button type="button" class="chip" data-sec="listD" aria-pressed="true">Daily</button><button type="button" class="chip" data-sec="listW" aria-pressed="true">Weekly</button><button type="button" class="chip" data-sec="gear-route" aria-pressed="true">CP route</button><button type="button" class="chip" data-sec="arcana" aria-pressed="true">Arcana</button><button type="button" class="chip" data-sec="shop-priorities" aria-pressed="true">Shops</button><button type="button" class="chip" data-sec="cheatsheet" aria-pressed="true">Conquest bosses</button><button type="button" class="chip" data-sec="transcendence-bosses" aria-pressed="true">Transcendence bosses</button><button type="button" class="chip" data-sec="ludra" aria-pressed="true">Ludra raid</button>
+    <button type="button" class="chip" data-sec="listD" aria-pressed="true">Daily</button><button type="button" class="chip" data-sec="listW" aria-pressed="true">Weekly</button><button type="button" class="chip" data-sec="gear-route" aria-pressed="true">CP route</button><button type="button" class="chip" data-sec="arcana" aria-pressed="true">Arcana</button><button type="button" class="chip" data-sec="crafting" aria-pressed="true">Crafting</button><button type="button" class="chip" data-sec="shop-priorities" aria-pressed="true">Shops</button><button type="button" class="chip" data-sec="cheatsheet" aria-pressed="true">Conquest bosses</button><button type="button" class="chip" data-sec="transcendence-bosses" aria-pressed="true">Transcendence bosses</button><button type="button" class="chip" data-sec="ludra" aria-pressed="true">Ludra raid</button>
     <button type="button" class="mini" id="secAll">Show all</button>
   </nav>
 
@@ -447,6 +464,104 @@ footer a{color:var(--accent)}
       <a href="https://cixgaming.com/articles/aion-2-season-2-arcana/" target="_blank" rel="noopener">Which set to build (cixgaming) ↗</a> ·
       <a href="https://gamerstogether.cz/en/aion-2-arcana-guide/" target="_blank" rel="noopener">Cards by class (gamerstogether) ↗</a> ·
       <a href="https://timesaver.gg/blog/aion-2-arcana-guide" target="_blank" rel="noopener">Enhancing and Transmute (timesaver) ↗</a></p>
+  </section>
+
+  <section class="list cheat" id="crafting">
+    <div class="list-h"><h2>Weapon crafting</h2><span>iL 62 → 126, with forks</span></div>
+    <div class="rules">
+      <span class="k">Rules that save the most Kina</span>
+      <ul>
+        <li><b>Only the first Dragon Lord craft (True / Star, iL 62) can fail.</b> A fail destroys the Artisan's Splendent weapon and all materials. Taking damage while crafting is an instant fail, so craft in town.</li>
+        <li><b>Use the Guaranteed recipe for a weapon you'll wear.</b> It never fails but can't roll the Splendent combo, and the result is Bound. The standard recipe can fail, can combo, and its result can be sold.</li>
+        <li><b>A missed combo costs nothing.</b> You get the normal weapon, and every tier has a guaranteed Splendent transfer that needs no new Artisan's Splendent base.</li>
+        <li><b>Everything after step 1 is Transfer Crafting:</b> 100% success, no profession level needed, and the + level and Soul Binding carry up the ladder. So the same weapon keeps climbing, and +10 / +15 is never wasted.</li>
+        <li>Never extract or morph an Artisan's Splendent piece by accident; you'd need a fresh 25% roll to replace it.</li>
+      </ul>
+    </div>
+
+    <div class="tree">
+      <div class="stage-c">
+        <div class="sc-h"><span class="sc-il">iL 62 → 86</span><b>Your first real weapon</b></div>
+        <div class="forks">
+          <div class="fork">
+            <div class="fk-h"><b>A. Drop: Enraged Kromede</b><span class="tag t-cheap">Cheapest</span></div>
+            <p>Fire Temple, about 0.86% per claim, or 3 vouchers + 2M Kina + any Kromede weapon in the Fire Temple weapon chest. iL 86, 3 random lines.</p>
+            <p class="fk-n">Same Max Attack and +10 cost as the crafted iL 86 weapon. Since 28 Oct it transfers onto a White Dragon Lord (iL 78) or higher, keeping its + level, so it's not a dead end. An Urugugu Aulamus weapon (iL 70, 4 lines) can likewise transfer onto True Dragon Lord.</p>
+          </div>
+          <div class="fork">
+            <div class="fk-h"><b>B. Craft: True → White Dragon Lord</b><span class="tag t-best">Better lines</span></div>
+            <p>True / Star (62) → Splendent (70) → White / Dark (78) → Splendent (86). 5 random lines instead of 3.</p>
+            <p class="fk-n">To iL 86: 2 Artisan's Splendent bases, 9 Ultimate Refining Stones, 77 Balaur Horns, 17 Wrathful Mind, 20 Wrathful Will, 22 ore and 14 Odyle. Players reported bases at 8–10M Kina in October; prices vary by server.</p>
+          </div>
+        </div>
+        <p class="verdict"><b>Pick:</b> take Kromede if it drops or you have the vouchers, then transfer it onto the craft line later. Craft from scratch only if you can fund the bases.</p>
+      </div>
+
+      <div class="stage-c">
+        <div class="sc-h"><span class="sc-il">iL 94 → 102</span><b>Endgame Unique</b></div>
+        <div class="forks">
+          <div class="fork">
+            <div class="fk-h"><b>A. Craft: Wise / Ebony Dragon Lord</b><span class="tag t-safe">Safest</span></div>
+            <p>Splendent White (86) → Wise / Ebony (94), 25% combo → Splendent (102). Guaranteed transfers.</p>
+            <p class="fk-n">Wise step: 1 more base, 6 stones, 41 horns, 3 Mind, 3 Will, 20 Wrathful Ego, 15 ore, 9 Odyle. Splendent step if the combo misses: 2 stones, 21 horns, 7 Ego, 2 ore, 3 Odyle.</p>
+          </div>
+          <div class="fork">
+            <div class="fk-h"><b>B. Drop: Ludra weapon (102)</b><span class="tag t-cheap">No craft cost</span></div>
+            <p>Abyssal Forge: Ludra, or the Ludra weapon chest: 2 Ludra Gear Vouchers + 10M Kina.</p>
+            <p class="fk-n">Same iL as Splendent Wise. Needs a raid group and 160k+ CP.</p>
+          </div>
+          <div class="fork dim">
+            <div class="fk-h"><b>C. Stopgap: Afflicted Bakarma (98)</b><span class="tag t-skip">Don't invest</span></div>
+            <p>Cradle of Nihility drops from 180k CP.</p>
+            <p class="fk-n">Fine to wear while you build A or B, but it isn't an input for the Heroic recipes. Don't take it past +10.</p>
+          </div>
+        </div>
+        <p class="verdict"><b>Pick:</b> whichever reaches 102 first. Push that weapon to +15 before Heroic, because the Heroic step keeps your progress.</p>
+      </div>
+
+      <div class="stage-c">
+        <div class="sc-h"><span class="sc-il">iL 110 → 126</span><b>Heroic (Season 2)</b></div>
+        <div class="forks">
+          <div class="fork">
+            <div class="fk-h"><b>A. Direct to Noble / Horned</b><span class="tag t-best">Best result</span></div>
+            <p>Splendent Wise / Ebony (102) + Noble / Horned materials → Noble / Horned Dragon Lord (Heroic, iL 118). 25% great success → Splendent (iL 126).</p>
+            <p class="fk-n">The bottleneck is Wrathful Curse and Rampaging Fearsome Mind: Cradle and Nest drops, the Season Shop (5 of each per server) and the Nightmare and Festival shops. Guides list different full material lists, so read the recipe panel.</p>
+          </div>
+          <div class="fork">
+            <div class="fk-h"><b>B. Detour via Celestial / Demonic</b><span class="tag t-safe">iL 110 now</span></div>
+            <p>Splendent Wise / Ebony + the Ancient Spirit weapon (Heroic, 110, Cradle Conquest drop) → Celestial / Demonic Dragon Lord (Heroic, iL 110). Later, + the same Noble materials → Noble / Horned (118).</p>
+            <p class="fk-n">Step 2 costs exactly what A costs, so the detour only adds one Ancient Spirit piece. Celestial / Demonic itself has no Splendent version and no combo; whether its upgrade can still roll the 126 great success isn't confirmed.</p>
+          </div>
+          <div class="fork">
+            <div class="fk-h"><b>C. Wear the Ancient Spirit weapon</b><span class="tag t-cheap">Cheapest</span></div>
+            <p>If it drops before your craft line reaches 102, equip it and move your old weapon's progress with a Transfer Stone (Heroic) / Superior Transfer.</p>
+            <p class="fk-n">Superior Transfer can lower levels, so read the window before confirming. A spare Ancient Spirit weapon or guard morphs into 2 Wrathful Curse.</p>
+          </div>
+        </div>
+        <p class="verdict"><b>Pick:</b> if you hold a Splendent Wise and an Ancient Spirit weapon drops, take <b>B</b>: +8 iL today for no extra Noble materials. If you're close to having the Noble materials anyway, go <b>A</b> and keep the full chance at Splendent 126.</p>
+      </div>
+    </div>
+
+    <details class="dg" open>
+      <summary><span class="dn">Other things worth crafting</span><span class="boss">in order</span></summary>
+      <div class="dbody"><ol class="buy">
+        <li><b>Revelation Amulet and Noble Belt</b> — free grade jumps in Substance Morph: at +10 the Rare one becomes Epic (iL 36), at +10 again Unique (iL 65). Once per character, and they're best in slot all season. Do it first.</li>
+        <li><b>Ludra's Bracelet</b> — 3 Ludra Substance Change Vouchers + 5M Kina. Unique iL 86, Amplify +5. There's no Heroic bracelet yet, so it stays best in slot.</li>
+        <li><b>Guard, then offensive accessories, then chest and legs</b> on the Dragon Lord line. Gloves and cloak need about 40% of a weapon's Wrathful materials, a ring a bit more, but every piece still needs 3 Artisan's Splendent bases. Guard, armor and jewelry go Heroic the same way as the weapon.</li>
+        <li><b>Jewelry from drops instead:</b> Fire Temple's pity accessory box beats saving vouchers for the Kromede chest, since earrings and rings come in pairs. Accessory chests cost 1 voucher + 500,000 Kina.</li>
+        <li><b>Amplify Stone (Unique)</b> — 4 Amplify Stone Fragments + 2,500 Enhance Stones. Two of them make an Amplify Stone (Heroic).</li>
+        <li><b>Sync Stone</b> — from 1 spare Unique item or 1 Conquest Gear Change Voucher. Works on Unique and Heroic gear at 100%.</li>
+        <li><b>Leftovers into value:</b> a Unique Expedition artwork morphs into 50 Soul Codex. Ariel Fragments make Enhance Stones (1 → 5), but 100 fragments make an Ariel Daevanion Crystal, which is usually the better use.</li>
+        <li><b>Odyle Energy</b> in Substance Morph every week (limited crafts per character and per server), and <b>Arcana Transmute</b>: see the Arcana section.</li>
+        <li class="skip">Skip crafting potions to save money: Superior Life Potions cost 500 Kina at the Wind Breeze merchant.</li>
+      </ol></div>
+    </details>
+    <p class="hint">Costs are per weapon from game data; a great success on a non-Splendent step skips the next step's materials. Heroic recipe quantities weren't published in the sources, so check the in-game panel before farming.
+      <a href="https://aion.nerfplz.com/guides/crafting/" target="_blank" rel="noopener">Dragon Lord costs, Kromede vs craft (nerfplz) ↗</a> ·
+      <a href="https://expcarry.com/aion-2-dragon-lord-weapon-crafting" target="_blank" rel="noopener">Recipe forks and odds (expcarry) ↗</a> ·
+      <a href="https://endgametools.com/en/aion-2/news/aion-2-patch-notes-december-23" target="_blank" rel="noopener">Heroic two-step route ↗</a> ·
+      <a href="https://metabot.gg/en/aion-2/guides/gear-progression-guide" target="_blank" rel="noopener">Season 2 gear (metabot) ↗</a> ·
+      <a href="https://allthings.how/aion-2-gear-crafting-recipes-in-substance-morph/" target="_blank" rel="noopener">Substance Morph recipes ↗</a></p>
   </section>
 
   <section class="list cheat" id="shop-priorities">
@@ -1208,7 +1323,7 @@ function infoHTML(t){
   const links = (I.links||[]).concat(R&&R.src&&!(I.links||[]).includes(R.src)?[R.src]:[]);
   if (t.id==="conquest"||t.id==="exploration") links.unshift(["Conquest bosses ↓","#cheatsheet",1]);
   if (t.id==="transc") links.unshift(["Transcendence bosses ↓","#transcendence-bosses",1],["Arcana guide ↓","#arcana",1]);
-  if (t.id==="shops") links.unshift(["What to buy first ↓","#shop-priorities",1]);
+  if (t.id==="shops") links.unshift(["What to buy first ↓","#shop-priorities",1],["Crafting ↓","#crafting",1]);
   if (t.id==="raid") links.unshift(["Ludra cheatsheet ↓","#ludra",1]);
   if (links.length) h += '<div class="links">'+links.map(l=>l[2]?'<a href="'+l[1]+'">'+esc(l[0])+'</a>':'<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>').join("")+'</div>';
   return h + '</div>';
