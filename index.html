@@ -1578,7 +1578,9 @@ function renderStages(){
 /* ---------- class guides ----------
    Source: aion2-meta.com. To refresh, edit only CLASS_GUIDES below.
    pri: "max" | "2nd" | "last"; pvp: same, only when it differs in PvP.
-   stig: [name, KR PvE %, KR PvP %, Global %, note] — use null when there is no data. */
+   stig: [name, KR PvE %, KR PvP %, Global %, note] — use null when there is no data.
+   arc: [slot, where it drops, PvE picks in order, PvP picks or null, filters to buy, rest of the pool, note].
+        Picks follow the skill priorities above; skill pools from aion2data.com. */
 const CLASS_GUIDES = {
   checked: "29 Dec 2026",
   cleric: {
@@ -1643,6 +1645,14 @@ const CLASS_GUIDES = {
     gearOrder: ["Finish the max-level dungeon set","Weapon first, since it raises healing directly","HP and defense","Mana recovery","Bonus stats, Daevanion, Arcana, titles"],
     gearTop: [["Weapon","Splendent Noble Dragon Lord Mace (61%)"],["Guard","Splendent Noble Dragon Lord Guard (52%)"]],
     stats: [["Jewelry","Critical Hit → Accuracy → Attack"],["Armor","Attack → Perfect Chance → Defense increase"],["Weapon manastones","Attack → HP → Critical Hit"],["Other manastones","Attack → HP → MP"]],
+    arc: [
+      ["Parchment","Shattered Arkanis",["Radiant Recovery","Condemnation","Earth's Retribution","Bolt"],null,3,["Debilitating Mark","Chain of Torment"],"Filter the first 3; the 4th is then Bolt one time in three. Filter all 4 if you want Bolt for sure."],
+      ["Compass","Deus Research Base",["Divine Aura","Judgment Thunder","Light of Regeneration","Healing Light"],["Healing Light","Light of Regeneration","Judgment Thunder","Defiance"],4,["Lightning Strike Scattershot","Defiance"],"All four are 2nd-priority skills, so it takes 4 filters to be sure. With 2 (Divine Aura, Judgment Thunder) you still usually get a third useful one."],
+      ["Bell","Deus Research Base",["Empyrean Lord's Grace","Immortal Veil","Warm Benediction"],["Survival Willpower","Immortal Veil","Empyrean Lord's Grace"],3,["Prayer of Concentration","Survival Willpower"],"Filter 3. The 4th is random from the two leftovers, and neither matters in PvE."],
+      ["Mirror","Shattered Arkanis",["Earth's Grace","Radiant Benediction","Healing Enhancement"],null,3,["Heal Block","Empyrean Lords' Benediction"],"Filter 3. The leftovers are near-unused (0–1%)."],
+      ["Chalice","both dungeons",["Condemnation","Radiant Recovery","Earth's Retribution","Bolt"],null,4,[],"Can roll any of your 22 skills, so only filters make it good. It stacks with the Parchment on the same skill."],
+      ["Scales","Submerged Life Temple",["Condemnation","Radiant Recovery","Earth's Retribution","Bolt"],null,4,[],"Same 22-skill pool as the Chalice. Same picks."]
+    ],
     daev: "Start with Attack and HP nodes. On Zikel, take Radiant Recovery and Radiant Benediction. On Nezekan and Triniel, take Condemnation and Chain of Torment.",
     wings: "Talisra (62% PvE, 28% PvP). Brawler in PvP (9%).",
     log: [
@@ -1716,6 +1726,14 @@ const CLASS_GUIDES = {
     gearOrder: ["Finish the max-level dungeon set","Swap to Splendent versions of the same quality","Weapon first","Manastones and bonus stats for how you play (party or solo)","Daevanion, Arcana, titles"],
     gearTop: [["Weapon","Splendent Horned Dragon Lord Staff (63%)"],["Guard","Horned Dragon Lord Guard (49%)"],["Armor","Splendent Horned helm, pauldrons and chest; Ebony legs, gloves, boots and cloak"],["Jewelry","Ebony necklace, earrings and ring (about 61%)"]],
     stats: [["Jewelry","Accuracy → Critical Hit → Attack increase"],["Armor","Attack → Perfect Chance → Damage Tolerance"],["Manastones","Attack → HP → MP"]],
+    arc: [
+      ["Parchment","Shattered Arkanis",["Dark Crush","Onslaught","Spinning Strike"],null,3,["Rushing Smash","Wave Blow","Heat Wave Blow"],"Filter 3. Dark Crush and Spinning Strike roll nowhere else except Chalice and Scales."],
+      ["Compass","Deus Research Base",["Recuperation","Incandescent Blow","Impactful Crush"],["Recuperation","Incandescent Blow","Defiance","Impactful Crush"],2,["Tremor Crush","Gust Rampage","Defiance"],"Filter Recuperation and Incandescent Blow; the other two slots are filler in PvE. For PvP, add Defiance."],
+      ["Bell","Deus Research Base",["Attack Preparation"],["Attack Preparation","Blessing of Life"],1,["Blessing of Life","Protection Circle","Raging Spell","Survival Willpower"],"Only Attack Preparation matters. One filter is the cheapest transmute (10 crystals + 2M Kina)."],
+      ["Mirror","Shattered Arkanis",["Impact Hit","Wind's Promise","Inspiring Spell"],null,3,["Earth's Promise","Crossguard"],"Filter 3. Earth's Promise as the 4th is a small bonus."],
+      ["Chalice","both dungeons",["Dark Crush","Onslaught","Recuperation","Spinning Strike"],null,4,[],"Can roll any of your 22 skills, so only filters make it good. It stacks with the Parchment or Compass on the same skill."],
+      ["Scales","Submerged Life Temple",["Dark Crush","Onslaught","Recuperation","Spinning Strike"],null,4,[],"Same 22-skill pool as the Chalice. Same picks."]
+    ],
     daev: "Spinning Strike comes first on Vaizel, Dark Crush first on Triniel, and Recuperation early on Nezekan and Triniel.",
     wings: "Talisra (47% PvE, 43% PvP). Brawler in PvP (17%).",
     log: [
@@ -1758,6 +1776,11 @@ function renderClasses(){
     const gear = `<ol class="buy" style="padding-left:22px;padding-bottom:0">${c.gearOrder.map(g => `<li>${H(g)}</li>`).join("")}</ol>` +
       kv([...c.gearTop, ...c.stats, ["Wings", c.wings]]) +
       `<p class="hint">Bracelet, belt, amulet, rune and titles are the same for both classes: see <a href="#classes">Class basics</a>.</p>`;
+    const arc = `<div class="scroll"><table class="atable stack">
+      <thead><tr><th>Card</th><th>Take, in order</th><th>PvP</th><th>Filters</th><th>How</th></tr></thead><tbody>${
+      c.arc.map(([slot,src,pve,pvp,f,rest,note]) => `<tr><td><b>${slot}</b><br><span class="spec">${H(src)}</span></td><td data-l="Take, in order">${pve.map(H).join(" → ")}</td><td data-l="PvP">${pvp ? pvp.map(H).join(" → ") : "same"}</td><td class="num" data-l="Filters">${f}</td><td class="spec wide">${H(note)}${rest.length ? `<br>Rest of the pool: ${rest.map(H).join(", ")}.` : ""}</td></tr>`).join("")
+      }</tbody></table></div>
+      <p class="hint">Each card can roll only skills from its own pool. Parchment and Compass each roll 6 of your actives, Bell and Mirror 5 passives, and Chalice and Scales any of your 22 skills. A Unique card has 4 skills. When you transmute, filters choose skills and the rest are random from the pool. The cost per filter count is in <a href="#arcana">Arcana</a>. These picks are our ordering from the skill priorities above, not ranking data.</p>`;
     const daev = `<p style="margin:0;font-size:.9rem;max-width:80ch">${H(c.daev)}</p><p class="hint">aion2-meta has a node-by-node order for the first 12 nodes of each board. Use the guide link below for that.</p>`;
     const log = `<ul class="chlog">${c.log.map(([d,t]) => `<li><time>${H(d)}</time>${H(t)}</li>`).join("")}</ul>`;
 
@@ -1776,6 +1799,7 @@ function renderClasses(){
       </div>
       ${dg("Skills: what to level", c.maxFirst.length + " to max first", skills, true)}
       ${dg("Stigmas", "Six slots", stig)}
+      ${dg("Arcana skills", "Which skills to roll on each card", arc)}
       ${dg("Passives to look for", "", pas)}
       ${dg("How to play", "Rotation, macro, mistakes", play)}
       ${dg("Gear and stats", "", gear)}
