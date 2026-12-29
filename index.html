@@ -176,6 +176,22 @@ section.list{display:flex;flex-direction:column;gap:8px}
 .cb p{margin:0;font-size:.88rem}
 .cb .cset{font-weight:700;color:var(--accent);font-size:.95rem}
 @media (max-width:600px){.atable.sets thead{display:none}.atable.sets tr{display:grid;gap:4px;padding:10px 12px;border-bottom:1px solid var(--line)}.atable.sets tr:last-child{border-bottom:0}.atable.sets td{display:block;padding:0;border:0;white-space:normal}.atable.sets td[data-l]::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}}
+.cls-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:-2px 0 2px}
+.tier{font-size:.74rem;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);white-space:nowrap}
+.tier b{font-family:var(--f-mono);color:var(--fg);margin-left:3px}
+.tier.s b,.tier.a b{color:var(--accent)}
+.src{font-size:.8rem;color:var(--muted)}
+.dbody .kv{margin:0;display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:6px 14px;font-size:.9rem;max-width:90ch}
+.dbody .kv dt{font-weight:600;color:var(--accent)}
+.dbody .kv dd{margin:0}
+@media (max-width:600px){.dbody .kv{grid-template-columns:1fr;gap:2px}.dbody .kv dd{margin-bottom:6px}}
+.atable td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.atable .spec{font-size:.84rem;color:var(--muted)}
+.atable.stack td:first-child{white-space:normal}
+@media (max-width:600px){.atable.stack thead{display:none}.atable.stack tr{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 16px;padding:10px 12px;border-bottom:1px solid var(--line)}.atable.stack tr:last-child{border-bottom:0}.atable.stack td{display:block;padding:0;border:0;white-space:normal}.atable.stack td:first-child,.atable.stack td.wide{grid-column:1/-1}.atable.stack td[data-l]::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}}
+.macro{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:.9rem;max-width:80ch}
+.chlog{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:.88rem}
+.chlog time{font-family:var(--f-mono);font-size:.8rem;color:var(--gold);margin-right:8px;white-space:nowrap}
 .tree{display:flex;flex-direction:column;gap:6px}
 .stage-c{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px;position:relative}
 .stage-c + .stage-c::before{content:"";position:absolute;left:28px;top:-7px;width:2px;height:7px;background:var(--gold)}
@@ -281,7 +297,7 @@ footer a{color:var(--accent)}
 
   <nav class="jump" id="secNav" aria-label="Sections to show">
     <span class="lbl">Show</span>
-    <button type="button" class="chip" data-sec="listD" aria-pressed="true">Daily</button><button type="button" class="chip" data-sec="listW" aria-pressed="true">Weekly</button><button type="button" class="chip" data-sec="gear-route" aria-pressed="true">CP route</button><button type="button" class="chip" data-sec="arcana" aria-pressed="true">Arcana</button><button type="button" class="chip" data-sec="crafting" aria-pressed="true">Crafting</button><button type="button" class="chip" data-sec="shop-priorities" aria-pressed="true">Shops</button><button type="button" class="chip" data-sec="cheatsheet" aria-pressed="true">Conquest bosses</button><button type="button" class="chip" data-sec="transcendence-bosses" aria-pressed="true">Transcendence bosses</button><button type="button" class="chip" data-sec="ludra" aria-pressed="true">Ludra raid</button>
+    <button type="button" class="chip" data-sec="listD" aria-pressed="true">Daily</button><button type="button" class="chip" data-sec="listW" aria-pressed="true">Weekly</button><button type="button" class="chip" data-sec="gear-route" aria-pressed="true">CP route</button><button type="button" class="chip" data-sec="classes" aria-pressed="true">Class basics</button><button type="button" class="chip" data-sec="cls-cleric" aria-pressed="true">Cleric</button><button type="button" class="chip" data-sec="cls-chanter" aria-pressed="true">Chanter</button><button type="button" class="chip" data-sec="arcana" aria-pressed="true">Arcana</button><button type="button" class="chip" data-sec="crafting" aria-pressed="true">Crafting</button><button type="button" class="chip" data-sec="shop-priorities" aria-pressed="true">Shops</button><button type="button" class="chip" data-sec="cheatsheet" aria-pressed="true">Conquest bosses</button><button type="button" class="chip" data-sec="transcendence-bosses" aria-pressed="true">Transcendence bosses</button><button type="button" class="chip" data-sec="ludra" aria-pressed="true">Ludra raid</button>
     <button type="button" class="mini" id="secAll">Show all</button>
   </nav>
 
@@ -352,6 +368,87 @@ footer a{color:var(--accent)}
       <a href="https://metabot.gg/en/aion-2/guides/season-2-guide" target="_blank" rel="noopener">Season 2 guide ↗</a></p>
   </section>
 
+  <section class="list cheat" id="classes">
+    <div class="list-h"><h2>Class basics</h2><span>Shared by Cleric and Chanter</span></div>
+    <p class="src" id="clsSrc"></p>
+    <div class="rules">
+      <span class="k">How to read the class sections</span>
+      <ul>
+        <li><b>KR PvE / KR PvP</b> is the share of top Korean players who use something. <b>Global</b> is the share among the top Global players at level 45.</li>
+        <li><b>Max first</b> means level it to 20 before anything else. <b>2nd</b> comes next. <b>Last</b> gets leftover points or none.</li>
+        <li>Specialties are the extra effects a skill unlocks at levels 8, 12, 16 and 20.</li>
+        <li>Only the game's own macro is allowed. Third-party macro tools can get you banned.</li>
+      </ul>
+    </div>
+
+    <details class="dg" open>
+      <summary><span class="dn">Arcana for both classes</span><span class="boss">Same picks for Cleric and Chanter</span></summary>
+      <div class="dbody">
+        <div class="scroll"><table class="atable">
+          <thead><tr><th>Slot</th><th>PvE</th><th>PvP</th></tr></thead>
+          <tbody>
+            <tr><td>Bell</td><td>Punishment <span class="spec">75% · 73%</span></td><td>Indomitability <span class="spec">47% · 35%</span></td></tr>
+            <tr><td>Chalice</td><td>Protection <span class="spec">71% · 68%</span></td><td>Protection <span class="spec">38% · 57%</span></td></tr>
+            <tr><td>Compass</td><td>Punishment <span class="spec">70% · 69%</span></td><td>Indomitability <span class="spec">49% · 36%</span></td></tr>
+            <tr><td>Mirror</td><td>Punishment <span class="spec">67% · 70%</span></td><td>Protection <span class="spec">56% · 43%</span></td></tr>
+            <tr><td>Parchment</td><td>Protection <span class="spec">65% · 64%</span></td><td>Protection <span class="spec">61% · 68%</span></td></tr>
+            <tr><td>Scales</td><td>Punishment <span class="spec">71% · 69%</span></td><td>Indomitability <span class="spec">40% · 56%</span></td></tr>
+          </tbody>
+        </table></div>
+        <ul class="plain">
+          <li>Percentages are Cleric · Chanter. PvE is Korean PvE data. PvP is Korean PvP data.</li>
+          <li>Card names match the sets: Punishment = <b>Punishing Overture</b>, Protection = <b>Protected Soul</b>, Indomitability = <b>Indomitable Dedication</b>, Vigor = <b>Primal Vigor</b>.</li>
+          <li><b>PvE:</b> the picks add up to 4 Punishing Overture + 2 Protected Soul.</li>
+          <li><b>PvP:</b> 3 Indomitable + 3 Protected, so two 2-piece bonuses and no 4-piece.</li>
+          <li>Many top Global Chanters still have Season 1 <b>Vigor</b> cards on Chalice and Parchment (59%). Those are fine until you get Protection cards.</li>
+        </ul>
+        <p class="hint">Set bonuses and where to get cards are in <a href="#arcana">Arcana</a>.</p>
+      </div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Stigma slots</span></summary>
+      <div class="dbody"><ul class="plain">
+        <li>Slots open at levels 22, 27, 32, 37 and 45. A sixth slot was added on 23 Dec. aion2-meta lists it at level 45 too, but hasn't confirmed that.</li>
+        <li>Take a Stigma to level 20 (75 shards) before you spread points over more of them.</li>
+      </ul></div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Daevanion boards</span><span class="boss">Same for every class</span></summary>
+      <div class="dbody">
+        <div class="scroll"><table class="atable">
+          <thead><tr><th>Board</th><th>Opens at</th><th>Crystals to finish</th></tr></thead>
+          <tbody>
+            <tr><td>Nezekan</td><td class="num">Lv 12</td><td class="num">134</td></tr>
+            <tr><td>Zikel</td><td class="num">Lv 20</td><td class="num">134</td></tr>
+            <tr><td>Vaizel</td><td class="num">Lv 30</td><td class="num">134</td></tr>
+            <tr><td>Triniel</td><td class="num">Lv 40</td><td class="num">168</td></tr>
+            <tr><td>Ariel, Azphel, Marchutan</td><td>Season boards</td><td class="num">232 each, own crystals</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">Since 23 Dec, crystals for the first four boards come from one shared bar, so you choose which board gets them. The node order for each class is in its section below.</p>
+      </div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Gear, titles and wings</span><span class="boss">What top Global players wear</span></summary>
+      <div class="dbody">
+        <dl class="kv">
+          <dt>Bracelet</dt><dd>Ludra's Bracelet (about 90% of both classes), from the <a href="#ludra">Ludra raid</a></dd>
+          <dt>Belt</dt><dd>Noble Belt (96–100%)</dd>
+          <dt>Amulet</dt><dd>Revelation Amulet (about 90%)</dd>
+          <dt>Rune</dt><dd>Clash Rune (about 93%). Only +1 is a safe upgrade; see the <a href="#gear-route">CP route</a>.</dd>
+          <dt>Titles</dt><dd>Empty Closet (utility, about 70%), Unbound by Genus (attack, about 50%), Rule All Creation (defense, about 23%)</dd>
+          <dt>Wings</dt><dd>Talisra is the top PvE pick in Korean data. Most top Global players show Abyssal Waves (about 90%). Brawler is the PvP pick.</dd>
+        </dl>
+      </div>
+    </details>
+  </section>
+
+  <section class="list cheat" id="cls-cleric"></section>
+  <section class="list cheat" id="cls-chanter"></section>
+
   <section class="list cheat" id="arcana">
     <div class="list-h"><h2>Arcana</h2><span>Season 2 · six slots</span></div>
     <div class="rules">
@@ -379,7 +476,7 @@ footer a{color:var(--accent)}
       <summary><span class="dn">Which 4 + 2 to run</span></summary>
       <div class="dbody"><div class="combo">
         <div class="cb"><h4>PvE damage</h4><p class="cset">4 Punishing Overture + 2 Primal Vigor</p><p>The most recommended PvE layout right now. Punishing goes on Scales plus three other slots; keep your two best Season 1 Vigor cards in the last two.</p></div>
-        <div class="cb"><h4>Healer (Cleric)</h4><p class="cset">4 Punishing Overture + 2 Protected Soul</p><p>Clerics in PvE fight as damage support, so the damage set still leads. The Protected Soul pair adds Restoration. Our suggestion, not a tested meta.</p></div>
+        <div class="cb"><h4>Cleric and Chanter</h4><p class="cset">4 Punishing Overture + 2 Protected Soul</p><p>What top Korean players run in PvE: Punishing on Bell, Compass, Mirror and Scales, Protected Soul on Chalice and Parchment. Details in <a href="#classes">Class basics</a>.</p></div>
         <div class="cb"><h4>Tank or progression</h4><p class="cset">4 Protected Soul + 2 Punishing Overture</p><p>The shield and status resist help where you still die to mechanics. Swap back to 4 Punishing once the fight is on farm. Our suggestion.</p></div>
         <div class="cb"><h4>PvP</h4><p class="cset">4 Indomitable Dedication + 2 of another set</p><p>The 4-piece fires on the crowd control that decides most PvP fights.</p></div>
       </div>
@@ -1478,6 +1575,217 @@ function renderStages(){
   else if (!isNaN(k) && k>=360) $("ilvlNote").textContent = "Past 360k. Everything planned for Season 2 is open to you.";
   else $("ilvlNote").textContent = "Enter it to highlight your current stage.";
 }
+/* ---------- class guides ----------
+   Source: aion2-meta.com. To refresh, edit only CLASS_GUIDES below.
+   pri: "max" | "2nd" | "last"; pvp: same, only when it differs in PvP.
+   stig: [name, KR PvE %, KR PvP %, Global %, note] — use null when there is no data. */
+const CLASS_GUIDES = {
+  checked: "29 Dec 2026",
+  cleric: {
+    name: "Cleric", role: "Healer", weapon: "Mace",
+    url: "https://aion2-meta.com/guides/cleric/",
+    data: "28 Dec 2026", patch: "23 Dec",
+    tiers: [["PvE","S"],["PvP","C"],["Farming","C"],["Beginners","B"]],
+    summary: "The main healer and the one every dungeon and raid group wants. Strong in a party, slow alone, and the first target in PvP.",
+    six: ["Noble Aura","Prayer of Amplification","Earth Punishment","Light of Protection","Salvation","Yustiel's Power"],
+    sixNote: "Korean PvE core is the first four. Salvation and Yustiel's Power are there mostly for PvP but are in the usual six. For PvP, swap Prayer of Amplification for Benevolence.",
+    maxFirst: ["Radiant Recovery","Condemnation","Earth's Retribution","Bolt"],
+    skills: [
+      ["Radiant Recovery","max",null,18.1,"8: −3 s cooldown · 16: +5% HP restored"],
+      ["Condemnation","max",null,20.1,"12: cooldown resets on a Critical Hit · 16: multi-hit"],
+      ["Earth's Retribution","max","2nd",18.7,"8: +20% Discharge chance · 12: +50% multi-hit"],
+      ["Bolt","2nd","last",19.9,"8: +30% skill speed · 12: up to +20% damage on fewer targets"],
+      ["Healing Light","2nd","max",15.6,"12: +2% HP restored · 16: −2 s cooldown"],
+      ["Divine Aura","2nd","last",18.9,"8: +50% attack speed · 12: +3 s duration · 20: −10 s cooldown"],
+      ["Light of Regeneration","2nd",null,16.5,"12: +5% move speed while healing · 16: +5% PvE / +2.5% PvP damage tolerance while healing"],
+      ["Judgment Thunder","2nd",null,17.5,"16: one more Divine Punishment"],
+      ["Chain of Torment","last",null,15.3,""],
+      ["Debilitating Mark","last",null,14.7,""],
+      ["Defiance","last","2nd",11.1,"PvP only"],
+      ["Lightning Strike Scattershot","last",null,5.9,"Not worth skill points"]
+    ],
+    passives: [
+      ["Empyrean Lord's Grace",75,14,25.7,"Look for it"],
+      ["Earth's Grace",75,14,23.3,"Look for it"],
+      ["Radiant Benediction",28,2,18.5,"Take it if it drops"],
+      ["Healing Enhancement",15,10,15.3,""],
+      ["Immortal Veil",13,19,15.5,""],
+      ["Warm Benediction",7,11,15.4,""],
+      ["Survival Willpower",1,27,12.8,"PvP"]
+    ],
+    stig: [
+      ["Noble Aura",94,96.2,100,"Core. +50% PvE damage since 23 Dec"],
+      ["Prayer of Amplification",87.6,93.2,96.8,"Core"],
+      ["Earth Punishment",93,96.3,93.5,"Core"],
+      ["Light of Protection",98.2,99.9,90.3,"Core. Half as strong since Season 2"],
+      ["Salvation",76.3,98.4,45.2,"Core, PvP"],
+      ["Yustiel's Power",76.9,96.6,38.7,"Core, PvP"],
+      ["Benevolence",86.4,96.2,16.1,"Strong. PvP swap for Prayer"],
+      ["Absolution",81.9,96,32.3,"Strong"],
+      ["Summon Resurrection",79.7,94.2,12.9,"Strong"],
+      ["Voice of Doom",59.4,79.3,32.3,"PvP, counters the enemy healer"],
+      ["Power Burst",39.6,49.2,25.8,"Situational"],
+      ["Root",34,50.9,0,"PvP"],
+      ["Assault Mark",null,null,16.1,"Situational"]
+    ],
+    play: [
+      ["Damage","Chain of Torment opens Condemnation. Then Condemnation, Debilitating Mark and Judgment Thunder. Earth's Retribution is your basic attack and refills MP."],
+      ["Healing","Healing Light when one or two people are hurt. Radiant Recovery when the whole group takes damage. Start Light of Regeneration before the hit lands."],
+      ["PvP","Use Salvation, Yustiel's Power and Defiance one at a time, not together. Voice of Doom shuts down the enemy healer."],
+      ["Mistakes","Charging Bolt while the party is dying. Stacking HP and losing damage. Casting Divine Aura while moving. Expecting to farm fast."]
+    ],
+    macro: [
+      "Entry 1: Earth Punishment, Divine Aura, Light of Regeneration, Lightning Strike Scattershot.",
+      "Entry 2: Condemnation, Debilitating Mark, Chain of Torment, Judgment Thunder.",
+      "Hold the macro key together with your basic attack, Earth's Retribution.",
+      "By hand: Bolt, Healing Light, Radiant Recovery, Voice of Doom, Noble Aura, Light of Protection, Prayer of Amplification, Salvation."
+    ],
+    gearOrder: ["Finish the max-level dungeon set","Weapon first, since it raises healing directly","HP and defense","Mana recovery","Bonus stats, Daevanion, Arcana, titles"],
+    gearTop: [["Weapon","Splendent Noble Dragon Lord Mace (61%)"],["Guard","Splendent Noble Dragon Lord Guard (52%)"]],
+    stats: [["Jewelry","Critical Hit → Accuracy → Attack"],["Armor","Attack → Perfect Chance → Defense increase"],["Weapon manastones","Attack → HP → Critical Hit"],["Other manastones","Attack → HP → MP"]],
+    daev: "Start with Attack and HP nodes. On Zikel, take Radiant Recovery and Radiant Benediction. On Nezekan and Triniel, take Condemnation and Chain of Torment.",
+    wings: "Talisra (62% PvE, 28% PvP). Brawler in PvP (9%).",
+    log: [
+      ["28 Dec","Yustiel's Power replaced Voice of Doom in the six to take first."],
+      ["24 Dec","Sixth Stigma slot, Ariel board and a new board order."],
+      ["24 Dec","Noble Aura does 50% more PvE damage."],
+      ["23 Dec","Shared Daevanion crystal bar."],
+      ["22 Dec","New macro entry built around Condemnation; Marchutan board order updated."]
+    ]
+  },
+  chanter: {
+    name: "Chanter", role: "Healer / melee DPS", weapon: "Staff",
+    url: "https://aion2-meta.com/guides/chanter/",
+    data: "28 Dec 2026", patch: "23 Dec",
+    tiers: [["PvE","A"],["PvP","B"],["Farming","A"],["Beginners","B"]],
+    summary: "A hybrid that heals or fights in melee. It brings party buffs (Mantras), off-healing and staying power, but heals less than a Cleric and hits less than a pure damage class.",
+    six: ["Undefeated Mantra","Power of the Storm","Guardian Blessing","Tempest's Call","Focused Defense","Marchutan's Wrath"],
+    sixNote: "This is what top Global players run. Marchutan's Wrath is no longer essential and costs little damage to drop; Korean players often take Healing Touch (81%). In PvP, Barrier Spell and Fracturing Blow come in.",
+    maxFirst: ["Dark Crush","Onslaught","Recuperation"],
+    skills: [
+      ["Dark Crush","max",null,20.2,"12: chains into Piercing Strike · 16: no cooldown · 20: crits on hit"],
+      ["Onslaught","max",null,20.1,"8: absorbs 0.7% HP · 12: −1 s Spinning Strike cooldown per hit · 20: Storm Chain"],
+      ["Recuperation","max",null,17.4,"8: +1 use in a row, heal over time stacks to 2 · 16: −3 s cooldown · 20: +5% HP restored"],
+      ["Spinning Strike","2nd",null,20.4,"8: −5 s cooldown · 12: up to +20% damage on fewer targets · 20: crits on hit"],
+      ["Incandescent Blow","2nd",null,18.9,""],
+      ["Impactful Crush","last",null,15.1,"PvP stun"],
+      ["Rushing Smash","last",null,14.1,""],
+      ["Defiance","last","2nd",13.1,"PvP"],
+      ["Tremor Crush","last",null,12.9,""],
+      ["Heat Wave Blow","last",null,8.2,"8: +20% damage on more targets · 12: ignores Block and Evasion, multi-hit. If you level it, go to 12."],
+      ["Gust Rampage","last",null,6.8,""],
+      ["Wave Blow","last",null,6.7,""]
+    ],
+    passives: [
+      ["Attack Preparation",80,23,26.1,"Look for it"],
+      ["Impact Hit",80,16,23,"Look for it"],
+      ["Wind's Promise",76,12,26.3,"Look for it"],
+      ["Inspiring Spell",35,6,16.5,"If it drops"],
+      ["Earth's Promise",13,2,14.9,"If it drops"],
+      ["Blessing of Life",4,14,15.8,"PvP"]
+    ],
+    stig: [
+      ["Undefeated Mantra",99.5,99.7,100,"Core. Halved in Season 2, still essential"],
+      ["Power of the Storm",97.2,99.1,94.1,"Core"],
+      ["Guardian Blessing",60.9,88.3,92.2,"Core, strong in PvP"],
+      ["Tempest's Call",31.8,null,92.2,"Situational. No longer lowers Heal Boost since 23 Dec"],
+      ["Focused Defense",77.3,90.7,66.7,"Core"],
+      ["Marchutan's Wrath",88.6,98.9,56.9,"Core, but can be dropped"],
+      ["Healing Touch",80.8,92.5,15.7,"Strong"],
+      ["Impeding Authority",60.9,74.1,5.9,"Strong. Shield of 16% Max HP"],
+      ["Barrier Spell",57.8,84.8,7.8,"PvP"],
+      ["Fracturing Blow",46.9,71.8,19.6,"PvP, best after a stun"],
+      ["Obliterate",34.9,37.8,3.9,"Situational"],
+      ["Ensnaring Mark",null,45.3,7.8,"PvP seal"],
+      ["Assault Shock",null,null,23.5,"Situational"]
+    ],
+    play: [
+      ["Buffs","Keep Undefeated Mantra on at all times (party PvE damage and damage tolerance). Tempest's Call is +10% Attack for 10 s: use it at the start of a burst. Power of the Storm speeds up you and the party (120 s cooldown), so save it for group play."],
+      ["Damage","Dark Crush only works for a moment after a ranged skill. Spinning Strike and Impactful Crush open a 2 s window; Marchutan's Wrath and Ensnaring Mark open 3 s. Spinning Strike stacks Critical Damage Boost up to 2."],
+      ["Healing","Recuperation (15 s cooldown, heals 50% more since 23 Dec), Healing Touch, Impeding Authority (shield), Barrier Spell (3 s, keeps the party above half HP; don't cast it early)."],
+      ["PvP","Impactful Crush stuns (60%). Wave Blow needs a stunned target. Ensnaring Mark seals (50%). Fracturing Blow works best after a stun."],
+      ["Leveling","Pull packs of up to 4 mobs: every area skill caps at 4 targets. Keep the Dark Crush window going."],
+      ["Mistakes","Dark Crush without a window. Power of the Storm used solo. Undefeated Mantra left off. Barrier Spell cast too early. Stigma points spread over too many."]
+    ],
+    macro: [
+      "Macro key: three entries at 10 ms. Entries 1 and 3 are the same stack, from the bottom: Dark Crush, Marchutan's Wrath, Impactful Crush, Incandescent Blow. Entry 2 is Spinning Strike.",
+      "Hold it together with your basic attack, Onslaught, which refills MP. Keep Impactful Crush directly below Incandescent Blow.",
+      "Buff key: Power of the Storm with Guardian Blessing.",
+      "By hand: Tempest's Call at burst start, Recuperation to heal, Gust Rampage during Stagger, Focused Defense against big hits."
+    ],
+    gearOrder: ["Finish the max-level dungeon set","Swap to Splendent versions of the same quality","Weapon first","Manastones and bonus stats for how you play (party or solo)","Daevanion, Arcana, titles"],
+    gearTop: [["Weapon","Splendent Horned Dragon Lord Staff (63%)"],["Guard","Horned Dragon Lord Guard (49%)"],["Armor","Splendent Horned helm, pauldrons and chest; Ebony legs, gloves, boots and cloak"],["Jewelry","Ebony necklace, earrings and ring (about 61%)"]],
+    stats: [["Jewelry","Accuracy → Critical Hit → Attack increase"],["Armor","Attack → Perfect Chance → Damage Tolerance"],["Manastones","Attack → HP → MP"]],
+    daev: "Spinning Strike comes first on Vaizel, Dark Crush first on Triniel, and Recuperation early on Nezekan and Triniel.",
+    wings: "Talisra (47% PvE, 43% PvP). Brawler in PvP (17%).",
+    log: [
+      ["24 Dec","Sixth Stigma slot, Ariel board, new order for the first four boards."],
+      ["24 Dec","Tempest's Call no longer lowers Heal Boost; Recuperation heals 50% more."],
+      ["23 Dec","Shared Daevanion crystal bar for the first four boards."],
+      ["22 Dec","Marchutan board now starts with the core nodes."],
+      ["21 Dec","Horned Staff became the most worn weapon. Focused Defense rising, Marchutan's Wrath falling."],
+      ["17 Dec","Tempest's Call replaced Sprint Mantra."]
+    ]
+  }
+};
+
+function renderClasses(){
+  const H = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const PRI = {max:["Max first","t-best"], "2nd":["2nd","t-cheap"], last:["Last","t-skip"]};
+  const pri = k => `<span class="tag ${PRI[k][1]}">${PRI[k][0]}</span>`;
+  const pct = v => v == null ? "–" : v + "%";
+  const dg = (title, sub, body, open) =>
+    `<details class="dg"${open ? " open" : ""}><summary><span class="dn">${title}</span>${sub ? `<span class="boss">${sub}</span>` : ""}</summary><div class="dbody">${body}</div></details>`;
+  const kv = rows => `<dl class="kv">${rows.map(([k,v]) => `<dt>${H(k)}</dt><dd>${H(v)}</dd>`).join("")}</dl>`;
+
+  $("clsSrc").innerHTML = `Source: <a href="https://aion2-meta.com" target="_blank" rel="noopener">aion2-meta.com</a>, built on official NCSOFT character data. Last checked ${H(CLASS_GUIDES.checked)}.`;
+
+  ["cleric","chanter"].forEach(id => {
+    const c = CLASS_GUIDES[id];
+    const skills = `<div class="scroll"><table class="atable stack">
+      <thead><tr><th>Skill</th><th>PvE</th><th>PvP</th><th>Global avg</th><th>Specialties</th></tr></thead><tbody>${
+      c.skills.map(([n,p,pv,avg,sp]) => `<tr><td><b>${H(n)}</b></td><td data-l="PvE">${pri(p)}</td><td data-l="PvP">${pri(pv || p)}</td><td class="num" data-l="Global avg">Lv ${avg}</td><td class="spec wide"${sp ? ' data-l="Specialties"' : ""}>${H(sp)}</td></tr>`).join("")
+      }</tbody></table></div><p class="hint">Global avg is the average skill level of top Global players.</p>`;
+    const stig = `<div class="scroll"><table class="atable stack">
+      <thead><tr><th>Stigma</th><th>KR PvE</th><th>KR PvP</th><th>Global</th><th>Note</th></tr></thead><tbody>${
+      c.stig.map(([n,a,b,g,note]) => `<tr><td><b>${H(n)}</b>${c.six.includes(n) ? '<span class="new">take</span>' : ""}</td><td class="num" data-l="KR PvE">${pct(a)}</td><td class="num" data-l="KR PvP">${pct(b)}</td><td class="num" data-l="Global">${pct(g)}</td><td class="spec wide">${H(note)}</td></tr>`).join("")
+      }</tbody></table></div><p class="hint">${H(c.sixNote)}</p>`;
+    const pas = `<div class="scroll"><table class="atable stack">
+      <thead><tr><th>Passive</th><th>KR PvE</th><th>KR PvP</th><th>Global avg</th><th>Note</th></tr></thead><tbody>${
+      c.passives.map(([n,a,b,avg,note]) => `<tr><td><b>${H(n)}</b></td><td class="num" data-l="KR PvE">${a}%</td><td class="num" data-l="KR PvP">${b}%</td><td class="num" data-l="Global avg">Lv ${avg}</td><td class="spec wide">${H(note)}</td></tr>`).join("")
+      }</tbody></table></div><p class="hint">Passives come on gear. Percentages are the share of gear pieces that carry them.</p>`;
+    const play = kv(c.play) + `<p class="boss" style="margin:10px 0 4px;font-weight:600">In-game macro</p><ol class="macro">${c.macro.map(m => `<li>${H(m)}</li>`).join("")}</ol>`;
+    const gear = `<ol class="buy" style="padding-left:22px;padding-bottom:0">${c.gearOrder.map(g => `<li>${H(g)}</li>`).join("")}</ol>` +
+      kv([...c.gearTop, ...c.stats, ["Wings", c.wings]]) +
+      `<p class="hint">Bracelet, belt, amulet, rune and titles are the same for both classes: see <a href="#classes">Class basics</a>.</p>`;
+    const daev = `<p style="margin:0;font-size:.9rem;max-width:80ch">${H(c.daev)}</p><p class="hint">aion2-meta has a node-by-node order for the first 12 nodes of each board. Use the guide link below for that.</p>`;
+    const log = `<ul class="chlog">${c.log.map(([d,t]) => `<li><time>${H(d)}</time>${H(t)}</li>`).join("")}</ul>`;
+
+    $("cls-" + id).innerHTML = `
+      <div class="list-h"><h2>${H(c.name)}</h2><span>${H(c.role)} · ${H(c.weapon)}</span></div>
+      <div class="cls-h">${c.tiers.map(([k,v]) => `<span class="tier ${v.toLowerCase()}">${k}<b>${v}</b></span>`).join("")}
+        <span class="src">Data ${H(c.data)}, patch ${H(c.patch)}</span></div>
+      <div class="rules">
+        <span class="k">At a glance</span>
+        <ul>
+          <li>${H(c.summary)}</li>
+          <li><b>Stigmas:</b> ${c.six.map(H).join(", ")}.</li>
+          <li><b>Level first:</b> ${c.maxFirst.map(H).join(", ")}.</li>
+          <li><b>Arcana (PvE):</b> 4 Punishing Overture + 2 Protected Soul. See <a href="#classes">Class basics</a>.</li>
+        </ul>
+      </div>
+      ${dg("Skills: what to level", c.maxFirst.length + " to max first", skills, true)}
+      ${dg("Stigmas", "Six slots", stig)}
+      ${dg("Passives to look for", "", pas)}
+      ${dg("How to play", "Rotation, macro, mistakes", play)}
+      ${dg("Gear and stats", "", gear)}
+      ${dg("Daevanion order", "", daev)}
+      ${dg("Recent changes", "From the guide's changelog", log)}
+      <p class="hint"><a href="${c.url}" target="_blank" rel="noopener">Full ${H(c.name)} guide on aion2-meta.com ↗</a></p>`;
+  });
+}
+renderClasses();
+
 /* ---------- events ---------- */
 function taskById(id){ return tasks().find(t=>t.id===id); }
 document.addEventListener("click", e => {
