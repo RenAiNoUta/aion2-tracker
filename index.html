@@ -740,8 +740,7 @@ footer a{color:var(--accent)}
     <details class="dg">
       <summary><span class="dn">Events and passes</span><span class="req">expire</span></summary>
       <div class="dbody"><ol class="buy">
-        <li><b>Winter's Blessing:</b> 5 Snowflake Crystals make a Hidden Cube key, 2 a week per server.</li>
-        <li><b>Festive Bell Trader:</b> Mysterious Crystals for Arcana Transmute, 30 Festive Bells each, 5 per server a week, until the 30 Dec maintenance. Bells come from attendance and season missions.</li>
+        <li><b>Holiday events:</b> Winter Festival in Atreia and A Joyous Winter end on 6 Jan, Record of Second Journey on 20 Jan. Festive Bells and Snowflake Crystals were removed on 30 Dec, so the Festive Bell Trader is gone.</li>
         <li><b>Event coins:</b> buy the one-off per-server item first, then anything that gives more runs. Skip random skin chests and short buffs. Unspent coins vanish when the event ends.</li>
         <li><b>Pass Shop:</b> coins restarted at zero on 16 Dec. AION's Call ends 13 Jan, New Tide 10 Mar.</li>
       </ol></div>
@@ -1229,7 +1228,7 @@ const INFO = {
     tips:["Priority rewards: Soul Crystals, Odyle Energy, Nightmare tickets, then Kina.","You can reroll missions for Kina, up to 10 times a day, to fish for better rewards."], links:[G.duty]},
   attend:{what:"Daily login rewards. They refresh at the daily reset, so claim them every day you play.",
     where:["Pops up on login"],
-    tips:["Season 2 celebration attendance runs until 10 Mar 2027.","Holiday events: Blessings upon Atreia until 30 Dec, A Joyous Winter until 6 Jan, Record of Second Journey until 20 Jan."], links:[G.s2]},
+    tips:["Season 2 celebration attendance runs until 10 Mar 2027.","Holiday attendance: A Joyous Winter until 6 Jan (its rewards include 4 Hidden Cube keys) and Record of Second Journey until 20 Jan.","The 30 Dec update adds New Year events with their own attendance rewards."], links:[G.s2]},
   nightmare:{what:"A solo boss ladder. Each boss has 10 challenge levels. An attempt is only used up when you clear the boss.",
     where:["Main menu","Content","Nightmare"],
     tips:["Season 2 opens Layer II: Mutated Ulgorn, Soulreaper Rathman, Sharp Aulak and Sealed Sura first, then Enraged Reda and Warden Santras, then Kaisinel's Illusion.","Layer II suggested item levels run from about 2,500 to 3,950. Nightmare still goes by item level, not Combat Power.","In Layer I you can now pick any challenge level straight away.","Solo buff: half of your back-attack damage bonus now also applies from the front. Clerics get +15% PvE damage here.","+2 attempts a day, banking up to 14. Weekly ranking rewards now include Nightmare."],
@@ -1237,7 +1236,7 @@ const INFO = {
   odyle:{what:"A PvE energy you spend to open the Reward Cube at the end of Expedition, Transcendence and Sanctuary runs.",
     where:["Shown after a clear","Reward Cube"],
     tips:["It regenerates on its own but stops at the cap, so a full bar is wasted regen.","Unclaimed cubes you can keep: 10 → 20.","With Membership a cube now takes 2 charges at a time, without it 1 (the boost event is over).","Odyle can no longer be gathered in Expeditions. It comes from the Odyle Energy Cube instead (not in Exploration).","The recipe that turned Odyle Energy into Kina is gone."],
-    more:["Duty Missions: Small Odyle Energy and Hidden Cube keys. Reroll missions to target them.","Hidden Cubes on the field maps (back to normal spawn rate; Large Hidden Cubes are gone).","Sprout Badge: 2 Small Odyle Energy of Gratitude per qualifying dungeon, up to 14 a week (new accounts under 220k CP).","Wind Breeze merchant Odyle Energy now lasts four weeks, then renews.","Daeva Pass, attendance and event rewards.","Substance Morph crafting (limited crafts per character and per server)."], links:[G.odyle,G.s2]},
+    more:["Duty Missions: Small Odyle Energy and Hidden Cube keys. Reroll missions to target them.","Hidden Cubes on the field maps (back to normal spawn rate; Large Hidden Cubes are gone).","Sprout Badge: 2 Small Odyle Energy of Gratitude per Expedition or Transcendence clear, up to 14 a week. Only for accounts created after 25 Nov, on a character under 220k CP and iL 3,500; it ends when you pass either.","Wind Breeze merchant Odyle Energy now lasts four weeks, then renews.","Daeva Pass, attendance and event rewards.","Substance Morph crafting (limited crafts per character and per server)."], links:[G.odyle,G.s2]},
   conquest:{what:"5-player Expedition dungeons. Conquest is the gear-farming mode: clear the dungeon and open its cube with Odyle Energy.",
     where:["Expedition window","Pick a dungeon","Conquest"],
     unlock:"Since Season 2, entry checks Combat Power instead of item level.",
@@ -1250,7 +1249,7 @@ const INFO = {
   shugo:{what:"Hourly mini-games. After each game you pick reward cards with Reward Keys and earn Centuryroot Tokens for the festival shop.",
     where:["Main menu","Content","Shugo Festival"],
     unlock:"Level 10 and the quest Visions in Smoke (Elyos) or Urgent Pursuit (Asmodian).",
-    tips:["Season 2: keys recharge 2 a day instead of 3, but every reward is 1.5× bigger.","New games: On Thin Ice and Nyerk Shooter. Defend Shugo Merchants was removed.","Starts every hour at :00. Within the 3-minute countdown, click the timer next to the minimap and choose a game.","Keys are shared by every character on the server, so use them on one character."],
+    tips:["Season 2: keys recharge 2 a day instead of 3, but every reward is 1.5× bigger.","New games: On Thin Ice and Nyerk Shooter. Defend Shugo Merchants was removed.","Starts every hour at :00. Within the 3-minute countdown, click the timer next to the minimap and choose a game.","Keys are shared by every character on the server, so use them on one character.","Winter Festival in Atreia (Festival Coins, Snowman skin) runs here until 6 Jan."],
     more:["Festival shop: Radiant Odyle now costs 250 tokens (was 1,000), 3 a week per server.","Stigma Shard limit rose from 50 to 70 per character."], links:[G.shugo,G.s2]},
   invasion:{what:"A 3-minute arena event, scored on damage and kills, with a big boss at the end. Top places pull more loot cards.",
     where:["Timer icon by minimap","Pick the event"],
@@ -1274,8 +1273,8 @@ const INFO = {
     tips:["3 tickets a week, refilled to 3 on Wednesday, so unused ones are lost.","The Season 2 notes don't mention Subjugation, so it should work as before."], links:[G.checklist]},
   abyss:{what:"Reshanta, the PvPvE zone, with Abyss Points, field bosses and rifts. It runs on a weekly time budget.",
     where:["Abyss portal","Lower / Outer Abyss"],
-    unlock:"Level 45 and the Episode quest. The Middle Abyss is planned for 30 Dec at about 200k CP.",
-    tips:["Season 2: base time in the Lower and Outer Abyss is 1 hour per character per week. The timer only runs while you're inside.","More time: Rift Stones from the Wind Breeze merchant, 6 Lower and 2 Outer per server per week, 10,000 Kina each, usable until 13 Jan.","Abyss Corridors are now entered from your faction's stronghold. An Artifact Siege gives 2 keys per corridor captured and 1 per corridor lost.","Abyss rankings run in two halves: 16 Dec–27 Jan and 27 Jan–10 Mar. Ranks need fewer points now.","Servers were re-paired for the Abyss and Spacetime Rifts."], links:[G.s2,G.reset]},
+    unlock:"Level 45 and the Episode quest. The Middle Abyss opens on 30 Dec at about 200k CP (NCSOFT's planned number).",
+    tips:["Season 2: base time in the Lower and Outer Abyss is 1 hour per character per week. The timer only runs while you're inside.","More time: Rift Stones from the Wind Breeze merchant, 6 Lower and 2 Outer per server per week, 10,000 Kina each, usable until 13 Jan.","Abyss Corridors are now entered from your faction's stronghold. An Artifact Siege gives 2 keys per corridor captured and 1 per corridor lost.","Abyss rankings run in two halves: 16 Dec–27 Jan and 27 Jan–10 Mar. Ranks need fewer points now.","Servers were re-paired for the Abyss and Spacetime Rifts.","Middle Abyss (from 30 Dec): fought on the ground, no flying, only gliding and Windstreams. Three new artifacts (Corroded Heart, Contaminated Marsh, Distorted Old Growth Forest) and a new boss, Enraged Guardian Lord Nahma. Its Global weekly time isn't announced yet (Korea gives 7 h).","Abyss Outland (from 30 Dec): a 100-player battle royale from level 45. Everyone starts at level 1 with equal stats, whatever their gear. It opens at set times."], links:[G.s2,G.reset]},
   fieldboss:{what:"New weekly Season Mission: defeat named field bosses. Each kill tier (1 to 5) pays Season 2 Oath Coins and Sync Stones.",
     where:["Season Mission","Weekly"],
     tips:["Field bosses also drop more Painting Fragments in Season 2.","Sync Stones work on both Unique and Heroic gear, 100% success."], links:[G.s2]},
@@ -1283,7 +1282,7 @@ const INFO = {
     tips:["Since 23 Dec all PvP damage is about 50% lower, for every class. Fights last longer.","New battleground: Stormslumber Snowfield (capture the flag) replaced Odyle Shard Cradle.","Weekly ranking rewards were added for Arena of Solitude, Arena of Cooperation, the Abyss, Transcendence and Nightmare. They pay out after each weekly maintenance.","Win counts are per character, so it's good content for alts."], links:[G.s2,G.s2guide]},
   shops:{what:"Vendors with weekly purchase limits. An unused limit is lost at the reset.",
     where:["Command Merchant","Wind Breeze Merchant","Season Shop"],
-    tips:["Duty Commands: buy the scrolls from the Command Merchant for Kina. The Outer Abyss Command Merchant sells 12 per server.","Wind Breeze merchants: Abyss Rift Stones (6 Lower, 2 Outer per server) and Unknown Fissure Instant Clear Tickets (28 per server).","Season 2 shop (Oath Coin: Season 2) limits per server: Wrathful Curse 5, Rampaging Fearsome Mind 5, Transfer Stone (Heroic) 2, Tuning Stone 30.","Winter's Blessing: 5 Snowflake Crystals make a Hidden Cube key, 2 a week per server."], links:[G.s2,G.reset]},
+    tips:["Duty Commands: buy the scrolls from the Command Merchant for Kina. The Outer Abyss Command Merchant sells 12 per server.","Wind Breeze merchants: Abyss Rift Stones (6 Lower, 2 Outer per server) and Unknown Fissure Instant Clear Tickets (28 per server).","Season 2 shop (Oath Coin: Season 2) limits per server: Wrathful Curse 5, Rampaging Fearsome Mind 5, Transfer Stone (Heroic) 2, Tuning Stone 30."], links:[G.s2,G.reset]},
   pass:{what:"The season pass. Pass EXP is capped per week, so top it up to the limit before Wednesday.",
     tips:["New Tide (Premium, 1,500 Quna) runs until 10 Mar. AION's Call (1,000 Quna) ends 13 Jan.","The Season 1 passes ended at the 16 Dec maintenance; unclaimed rewards came by mail. Pass Shop Coins started from zero."], links:[G.s2guide]},
   season:{what:"Season Mission points. Weekly rewards pay out based on your points at the reset, then the points start over.",
@@ -1303,7 +1302,7 @@ const REQ = {
   exploration:{min:"Lv 20", rows:[["Krao Cave","No CP gate (Lv 20)"],["Urugugu Canyon","No CP gate (Lv 28)"],["Fire Temple","No CP gate (Lv 35)"],["Draupnir","40k"],["Vakron Sky Island","60k"],["Ferocious Horn Den","80k"],["Cradle of Nihility","180k"]], src:G.s2},
   raid:{min:"160k CP", rows:[["Ludra · Easy","160k (client data)"],["Ludra · Normal","180k (client data)"],["Ludra · Hard","200k (client data)"],["Chalice of Muspel (27 Jan, planned)","280k · 320k · 360k"]], src:G.s2guide},
   subjugation:{min:"Lv 45", rows:[["Character level","45"],["Difficulties","Season 2 gates not published; check the entry panel"]]},
-  abyss:{min:"Lv 45", rows:[["Lower / Outer Abyss","Lv 45 + Episode quest"],["Middle Abyss (30 Dec, planned)","about 200k CP"],["Abyss Outland (30 Dec)","Lv 45, equalized stats"]], src:G.roadmap},
+  abyss:{min:"Lv 45", rows:[["Lower / Outer Abyss","Lv 45 + Episode quest"],["Middle Abyss (from 30 Dec)","about 200k CP (planned number)"],["Abyss Outland (30 Dec)","Lv 45, equalized stats"]], src:G.roadmap},
   fieldboss:{min:"Lv 45", rows:[["Character level","45"]]}
 };
 
