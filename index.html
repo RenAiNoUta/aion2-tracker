@@ -46,22 +46,23 @@ h1 small{display:block;font-family:var(--f-body);font-size:.78rem;letter-spacing
 .btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
 .btn.danger{color:var(--danger)}
 
-.clocks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:560px){.clocks{grid-template-columns:1fr}}
-.clock{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.clock .lbl{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
-.clock .t{font-family:var(--f-mono);font-size:1.9rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.clocks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:360px){.clocks{grid-template-columns:1fr}}
+.clock{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:9px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.clock .lbl{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.clock .t{font-family:var(--f-mono);font-size:1.3rem;line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .clock.daily .t{color:var(--accent)}
 .clock.weekly .t{color:var(--gold)}
-.clock .sub{font-size:.84rem;color:var(--muted)}
-.bar{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}
+.clock .sub{font-size:.74rem;color:var(--muted)}
+.bar{height:4px;border-radius:2px;background:var(--sunk);overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:3px;transition:width .3s}
 .daily .bar i{background:var(--accent)}
 .weekly .bar i{background:var(--gold)}
 
-.rotation{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--gold-soft);border-radius:var(--r);padding:10px 14px;font-size:.9rem}
+.rotation{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;background:var(--gold-soft);border-radius:var(--r);padding:6px 12px;font-size:.82rem}
+.rotation[data-empty]{display:none}
 .rotation b{font-weight:600}
-.rotation .soon{display:flex;flex-wrap:wrap;gap:4px 14px;width:100%;font-size:.84rem;color:var(--muted)}
+.rotation .soon{display:flex;flex-wrap:wrap;gap:2px 12px;width:100%;font-size:.76rem;color:var(--muted)}
 .rotation .soon span b{color:var(--fg);font-weight:600}
 .rotation .pl{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 
@@ -230,14 +231,15 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;f
 .route ol li::marker{font-family:var(--f-mono);font-size:.8rem;color:var(--accent)}
 .bb .mid{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;background:var(--sunk);color:var(--muted);padding:1px 6px;border-radius:5px;font-weight:700}
 .dbody .links a{color:var(--accent)}
-.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.jump .lbl{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
-.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 12px 5px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.86rem;font-weight:500}
-.chip::before{content:"";width:16px;height:16px;border-radius:5px;border:2px solid var(--line);box-sizing:border-box;flex:none}
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.jump .lbl{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.jump .sep{width:1px;align-self:stretch;background:var(--line);margin:3px 4px}
+.chip{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:2px 9px 2px 6px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.76rem;font-weight:500;line-height:1.2}
+.chip::before{content:"";width:12px;height:12px;border-radius:4px;border:1.5px solid var(--line);box-sizing:border-box;flex:none}
 .chip[aria-pressed="true"]{color:var(--fg);border-color:var(--accent);background:var(--accent-soft)}
 .chip[aria-pressed="true"]::before{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3L12.5 5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
 .chip:hover{border-color:var(--accent)}
-.jump .mini{background:none;border:0;padding:4px 6px;color:var(--accent);font-size:.82rem;text-decoration:underline;text-underline-offset:3px}
+.jump .mini{background:none;border:0;padding:2px 4px;color:var(--accent);font-size:.74rem;text-decoration:underline;text-underline-offset:3px}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 section.list{scroll-margin-top:12px}
@@ -280,7 +282,14 @@ footer a{color:var(--accent)}
     </div>
   </header>
 
-  <div class="clocks">
+  <nav class="jump" id="secNav" aria-label="Sections to show">
+    <span class="lbl">Show</span>
+    <button type="button" class="chip" data-sec="clocks" aria-pressed="true">Reset timers</button><button type="button" class="chip" data-sec="rotation" aria-pressed="true">Season info</button><span class="sep" aria-hidden="true"></span>
+    <button type="button" class="chip" data-sec="listD" aria-pressed="true">Daily</button><button type="button" class="chip" data-sec="listW" aria-pressed="true">Weekly</button><button type="button" class="chip" data-sec="gear-route" aria-pressed="true">CP route</button><button type="button" class="chip" data-sec="classes" aria-pressed="true">Class basics</button><button type="button" class="chip" data-sec="cls-cleric" aria-pressed="true">Cleric</button><button type="button" class="chip" data-sec="cls-chanter" aria-pressed="true">Chanter</button><button type="button" class="chip" data-sec="arcana" aria-pressed="true">Arcana</button><button type="button" class="chip" data-sec="genus" aria-pressed="true">Genus Insight</button><button type="button" class="chip" data-sec="crafting" aria-pressed="true">Crafting</button><button type="button" class="chip" data-sec="shop-priorities" aria-pressed="true">Shops</button><button type="button" class="chip" data-sec="cheatsheet" aria-pressed="true">Conquest bosses</button><button type="button" class="chip" data-sec="transcendence-bosses" aria-pressed="true">Transcendence bosses</button><button type="button" class="chip" data-sec="ludra" aria-pressed="true">Ludra raid</button>
+    <button type="button" class="mini" id="secAll">Show all</button>
+  </nav>
+
+  <div class="clocks" id="clocks">
     <div class="clock daily">
       <div class="lbl"><span>Daily reset</span><span id="dCount">0/0</span></div>
       <div class="t" id="dT">--:--:--</div>
@@ -294,12 +303,6 @@ footer a{color:var(--accent)}
       <div class="sub" id="wSub">Wednesday 07:00 UTC</div>
     </div>
   </div>
-
-  <nav class="jump" id="secNav" aria-label="Sections to show">
-    <span class="lbl">Show</span>
-    <button type="button" class="chip" data-sec="listD" aria-pressed="true">Daily</button><button type="button" class="chip" data-sec="listW" aria-pressed="true">Weekly</button><button type="button" class="chip" data-sec="gear-route" aria-pressed="true">CP route</button><button type="button" class="chip" data-sec="classes" aria-pressed="true">Class basics</button><button type="button" class="chip" data-sec="cls-cleric" aria-pressed="true">Cleric</button><button type="button" class="chip" data-sec="cls-chanter" aria-pressed="true">Chanter</button><button type="button" class="chip" data-sec="arcana" aria-pressed="true">Arcana</button><button type="button" class="chip" data-sec="genus" aria-pressed="true">Genus Insight</button><button type="button" class="chip" data-sec="crafting" aria-pressed="true">Crafting</button><button type="button" class="chip" data-sec="shop-priorities" aria-pressed="true">Shops</button><button type="button" class="chip" data-sec="cheatsheet" aria-pressed="true">Conquest bosses</button><button type="button" class="chip" data-sec="transcendence-bosses" aria-pressed="true">Transcendence bosses</button><button type="button" class="chip" data-sec="ludra" aria-pressed="true">Ludra raid</button>
-    <button type="button" class="mini" id="secAll">Show all</button>
-  </nav>
 
   <div class="rotation" id="rotation"></div>
 
@@ -1542,7 +1545,7 @@ function tick(){
   $("wSub").textContent = "Next: " + localFmt.format(wNext) + " your time";
   // season banner
   const bn = seasonBanner(now);
-  if (bn !== tick.lastBanner) { $("rotation").innerHTML = bn; $("rotation").hidden = !bn; tick.lastBanner = bn; }
+  if (bn !== tick.lastBanner) { $("rotation").innerHTML = bn; $("rotation").toggleAttribute("data-empty", !bn); tick.lastBanner = bn; }
   // a reset happened while open → re-render to clear checks
   if (tick.lastD && tick.lastD !== dailyStart(now)) render();
   tick.lastD = dailyStart(now);
