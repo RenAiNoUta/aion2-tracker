@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Aion2 Reset Tracker</title>
-<meta name="claude:search" content="A daily and weekly checklist for the MMORPG Aion 2 (Global, Season 2) with reset countdowns, tick boxes, counters and reminders, and chips to show or hide each section. It also has entry Combat Power for each dungeon, a step-by-step Combat Power route, an Arcana card guide, a weapon crafting tree, shop buying priorities, and boss cheat sheets for Conquest, Transcendence and the Ludra raid. Dark navy, teal and gold look; works like a game homework or dailies tracker.">
+<title>Aion2 Helper</title>
+<meta name="claude:search" content="A daily and weekly checklist for the MMORPG Aion 2 (Global, Season 2) with reset countdowns, tick boxes, counters and reminders, and chips to show or hide each section. It also has entry Combat Power for each dungeon, a step-by-step Combat Power route, an Arcana card guide, Cleric and Chanter class guides, a Genus Insight guide, a weapon crafting tree, shop buying priorities, and boss cheat sheets for Conquest, Transcendence and the Ludra raid. Dark navy, teal and gold look; works like a game homework or dailies tracker.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23161931%22/%3E%3Cpath%20d%3D%22M8%2030c6-10%2014-14%2022-14-6%204-9%208-10%2012%204-4%209-6%2014-6-6%204-9%209-10%2014%22%20fill%3D%22none%22%20stroke%3D%22%23e3b75e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M56%2030c-6-10-14-14-22-14%206%204%209%208%2010%2012-4-4-9-6-14-6%206%204%209%209%2010%2014%22%20fill%3D%22none%22%20stroke%3D%22%23e3b75e%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M20%2042l8%208%2016-18%22%20fill%3D%22none%22%20stroke%3D%22%234fd3cb%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
@@ -188,7 +188,7 @@ section.list{display:flex;flex-direction:column;gap:8px}
 .atable td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .atable .spec{font-size:.84rem;color:var(--muted)}
 .atable.stack td:first-child{white-space:normal}
-@media (max-width:600px){.atable.stack thead{display:none}.atable.stack tr{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 16px;padding:10px 12px;border-bottom:1px solid var(--line)}.atable.stack tr:last-child{border-bottom:0}.atable.stack td{display:block;padding:0;border:0;white-space:normal}.atable.stack td:first-child,.atable.stack td.wide{grid-column:1/-1}.atable.stack td[data-l]::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}}
+@media (max-width:600px){.atable.stack thead{display:none}.atable.stack tr{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 16px;padding:10px 12px;border-bottom:1px solid var(--line)}.atable.stack tr:last-child{border-bottom:0}.atable.stack td{display:block;padding:0;border:0;white-space:normal;text-align:left}.atable.stack td:first-child,.atable.stack td.wide{grid-column:1/-1}.atable.stack td[data-l]::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}}
 .macro{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:.9rem;max-width:80ch}
 .chlog{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:.88rem}
 .chlog time{font-family:var(--f-mono);font-size:.8rem;color:var(--gold);margin-right:8px;white-space:nowrap}
@@ -273,7 +273,7 @@ footer a{color:var(--accent)}
 <body>
 <div class="wrap">
   <header class="top">
-    <h1><small>Aion2 · Global · Season 2</small>Reset Tracker</h1>
+    <h1><small>Aion2 · Global · Season 2</small>Helper</h1>
     <div class="toolbar">
       <button class="btn" id="btnEdit" type="button">Edit list</button>
       <button class="btn" id="btnSettings" type="button">Reminders</button>
@@ -297,7 +297,7 @@ footer a{color:var(--accent)}
 
   <nav class="jump" id="secNav" aria-label="Sections to show">
     <span class="lbl">Show</span>
-    <button type="button" class="chip" data-sec="listD" aria-pressed="true">Daily</button><button type="button" class="chip" data-sec="listW" aria-pressed="true">Weekly</button><button type="button" class="chip" data-sec="gear-route" aria-pressed="true">CP route</button><button type="button" class="chip" data-sec="classes" aria-pressed="true">Class basics</button><button type="button" class="chip" data-sec="cls-cleric" aria-pressed="true">Cleric</button><button type="button" class="chip" data-sec="cls-chanter" aria-pressed="true">Chanter</button><button type="button" class="chip" data-sec="arcana" aria-pressed="true">Arcana</button><button type="button" class="chip" data-sec="crafting" aria-pressed="true">Crafting</button><button type="button" class="chip" data-sec="shop-priorities" aria-pressed="true">Shops</button><button type="button" class="chip" data-sec="cheatsheet" aria-pressed="true">Conquest bosses</button><button type="button" class="chip" data-sec="transcendence-bosses" aria-pressed="true">Transcendence bosses</button><button type="button" class="chip" data-sec="ludra" aria-pressed="true">Ludra raid</button>
+    <button type="button" class="chip" data-sec="listD" aria-pressed="true">Daily</button><button type="button" class="chip" data-sec="listW" aria-pressed="true">Weekly</button><button type="button" class="chip" data-sec="gear-route" aria-pressed="true">CP route</button><button type="button" class="chip" data-sec="classes" aria-pressed="true">Class basics</button><button type="button" class="chip" data-sec="cls-cleric" aria-pressed="true">Cleric</button><button type="button" class="chip" data-sec="cls-chanter" aria-pressed="true">Chanter</button><button type="button" class="chip" data-sec="arcana" aria-pressed="true">Arcana</button><button type="button" class="chip" data-sec="genus" aria-pressed="true">Genus Insight</button><button type="button" class="chip" data-sec="crafting" aria-pressed="true">Crafting</button><button type="button" class="chip" data-sec="shop-priorities" aria-pressed="true">Shops</button><button type="button" class="chip" data-sec="cheatsheet" aria-pressed="true">Conquest bosses</button><button type="button" class="chip" data-sec="transcendence-bosses" aria-pressed="true">Transcendence bosses</button><button type="button" class="chip" data-sec="ludra" aria-pressed="true">Ludra raid</button>
     <button type="button" class="mini" id="secAll">Show all</button>
   </nav>
 
@@ -560,6 +560,64 @@ footer a{color:var(--accent)}
       <a href="https://cixgaming.com/articles/aion-2-season-2-arcana/" target="_blank" rel="noopener">Which set to build (cixgaming) ↗</a> ·
       <a href="https://aion2data.com/arcana/cleric" target="_blank" rel="noopener">Skill pools by class (aion2data) ↗</a> ·
       <a href="https://timesaver.gg/blog/aion-2-arcana-guide" target="_blank" rel="noopener">Enhancing and Transmute (timesaver) ↗</a></p>
+  </section>
+
+  <section class="list cheat" id="genus">
+    <div class="list-h"><h2>Genus Insight</h2><span>Pet boards · unchanged in Season 2</span></div>
+    <div class="rules">
+      <span class="k">In short</span>
+      <ul>
+        <li>Five boards (Cogni, Fera, Natura, Varian, Special), each with 9 slots that open one per Insight level. Every Analyze rerolls the unlocked slots: 4 Soul Crystals and 1,000 Kina per slot, plus lock fees.</li>
+        <li><b>Slot 4 is what matters.</b> Double Chance on Special, PvE Damage Boost on the other four. Then attack in slots 1 and 5, Critical Hit or Accuracy in 3, 6 and 9.</li>
+        <li><b>Lock nothing before Insight 9</b>, since Heroic lines only roll from there. Lock slot 4 first and hold at most two locks until it lands.</li>
+        <li>Healers (Cleric, Chanter) use the same damage lines. If you die a lot in groups, take PvE Damage Tolerance in slot 7.</li>
+        <li>The system didn't change in Season 2. New are the Growth Support programs (Ctrl+H, until 10 Mar): Genus Insight vouchers that raise a board to level 10, and 7,000 Soul Crystals per genus for Taking Flight.</li>
+      </ul>
+    </div>
+
+    <details class="dg" open>
+      <summary><span class="dn">Best line in each slot</span><span class="boss">PvE · top Heroic value</span></summary>
+      <div class="dbody">
+        <div class="scroll"><table class="atable stack">
+          <thead><tr><th>Slot</th><th>Take</th><th>Top roll</th><th>Lock order</th></tr></thead>
+          <tbody>
+            <tr><td><b>Slot 4</b></td><td class="wide" data-l="Take">Special: <b>Double Chance</b>, then Damage Boost<br>Cogni, Fera, Natura, Varian: <b>PvE Damage Boost</b></td><td class="num" data-l="Top roll">3% · 4%</td><td data-l="Lock">1st</td></tr>
+            <tr><td><b>Slot 1 and 5</b></td><td class="wide" data-l="Take">Boss Attack, PvE Attack, Max Attack or Attack Bonus</td><td class="num" data-l="Top roll">20 (Attack Bonus 16)</td><td data-l="Lock">2nd</td></tr>
+            <tr><td><b>Slot 3, 6, 9</b></td><td class="wide" data-l="Take">Critical Hit, PvE Accuracy or Accuracy Bonus</td><td class="num" data-l="Top roll">30 · 50 · 40</td><td data-l="Lock">3rd</td></tr>
+            <tr><td><b>Slot 7</b></td><td class="wide" data-l="Take">PvE Damage Tolerance (Special: Damage Tolerance)</td><td class="num" data-l="Top roll">4% · 3%</td><td data-l="Lock">if you need survival</td></tr>
+            <tr><td><b>Slot 2 and 8</b></td><td class="wide" data-l="Take">HP increase</td><td class="num" data-l="Top roll">1.6%</td><td data-l="Lock">last</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">Good alternatives in slot 4: Damage Boost or Critical Damage Boost (Cogni, Special), Weapon Damage Boost (Fera), Multi-hit or Perfect Chance (Natura). Double Chance only rolls on the Special board.</p>
+      </div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Locking and cost</span><span class="boss">Where the Soul Crystals go</span></summary>
+      <div class="dbody"><ul class="plain">
+        <li>A full board with nothing locked costs 36 Soul Crystals per Analyze; with seven locks 324, with eight 400.</li>
+        <li>Odds at Insight 9: Epic 39%, Unique 10%, Heroic 1%. At Insight 10: Epic 30%, Unique 15%, Heroic 5%.</li>
+        <li>A Unique-or-better PvE Damage Boost in slot 4 takes about 70 Analyzes, a Heroic one about 280. Double Chance on Special about 60 and 240.</li>
+        <li>Waiting for slot 4 before locking anything else is far cheaper: roughly 6,300 Soul Crystals for six good lines on one board, against about 10,400 if you lock each line as it lands (guide estimate).</li>
+        <li>Stop at about three good locked lines per board; perfecting the rest is a Kina sink.</li>
+      </ul></div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">Leveling the boards</span><span class="boss">250,000 EXP each to Insight 10</span></summary>
+      <div class="dbody"><ul class="plain">
+        <li>Every Analyze gives 100 EXP per slot rolled. Raising a pet to Insight 3 gives 1,000.</li>
+        <li>Special pets give no EXP, so Special only levels through Analyze. Spend plain (rainbow) Soul Crystals on Special, since genus crystals don't work there.</li>
+        <li>Use Growth Support vouchers on boards you haven't leveled. A voucher on a board already at 10 turns into 2,000 Soul Crystals.</li>
+        <li>All five boards at Insight 10 unlock the title <b>Unbound by Genus</b> (+4.5% PvE Damage Boost).</li>
+      </ul></div>
+    </details>
+
+    <details class="dg">
+      <summary><span class="dn">PvP</span></summary>
+      <div class="dbody"><p style="margin:0;font-size:.9rem;max-width:80ch">Use a separate preset. PvE Damage Boost and PvE Damage Tolerance do nothing against players; plain Damage Boost and Damage Tolerance do.</p></div>
+    </details>
+    <p class="hint">Sources: <a href="https://timesaver.gg/blog/aion-2-genus-insight" target="_blank" rel="noopener">timesaver (checked for Season 2, 29 Dec) ↗</a> · <a href="https://aion.nerfplz.com/guides/genus-and-pets/" target="_blank" rel="noopener">nerfplz ↗</a> · <a href="https://raidrelay.com/aion-2-genus-insight-guide" target="_blank" rel="noopener">Raid Relay ↗</a></p>
   </section>
 
   <section class="list cheat" id="crafting">
