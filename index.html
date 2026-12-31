@@ -674,24 +674,28 @@ footer a{color:var(--accent)}
     <details class="dg">
       <summary><span class="dn">Abyss Trade Shop</span><span class="req">Abyss Points · keeps</span><span class="boss">Abyss window › Trade Shop</span></summary>
       <div class="dbody"><ol class="buy">
-        <li><b>Stigma Shard</b> — 10,000 / 15,000 / 20,000 / 25,000 AP, 50 at each price, 200 per character. The biggest shard source in the game; buy until your main Stigmas reach 20.</li>
-        <li><b>Potential Stone: Abyss (Unique)</b> — the first 2 a week at 25,000 AP (later steps cost 50k–100k). Buy both every week while you work on gear Potential.</li>
-        <li><b>Daevanion Crystal: Azphel</b> — the first 20 at 10,000 AP each (per character, not weekly), then 20k / 40k / 80k.</li>
-        <li><b>New in Season 2:</b> Potential Stone: Abyss (Heroic), Fighting Spirit Belt and its Enhance Scroll, Devotion Rune Chest. NCSOFT didn't publish prices; the Heroic Potential Stone matters once you wear Heroic gear.</li>
-        <li class="skip">Later: PvP amulet scrolls (only if you PvP), skins and wings.</li>
-      </ol></div>
+        <li><b>Stigma Shard</b> (Growth) — 10,000 / 15,000 / 20,000 / 25,000 AP, 50 at each step, 200 per character. The biggest shard source in the game; buy until your main Stigmas reach 20.</li>
+        <li><b>Fighting Spirit Belt</b> — 100,000 AP + 10 Medals, once per character. Then its <b>Enhance Scroll</b>: 5 per step per character, 50,000 AP + 10 Medals at step 3 of 6.</li>
+        <li><b>Potential Stone: Abyss (Heroic)</b> — 50,000 AP + 10 Medals, 2 per server a week (step 1 of 4). Once you wear Heroic gear. <b>(Unique)</b> — 4 per server a week, 50,000 AP at step 2 of 4. Buy the cheap steps every week while you work on gear Potential.</li>
+        <li><b>Daevanion Crystal: Azphel</b> — 10,000 AP for the first 20 (per character, not weekly), then more expensive steps.</li>
+        <li><b>Fierce Battle Amulet Enhance Scroll</b> — 5 per step, 25,000 AP at step 2 of 6. Only if you wear that amulet and PvP.</li>
+        <li><b>Devotion Rune Chest</b> — 10 Medals.</li>
+        <li class="skip">Consumables tab: Lesser Abyssal Manastone 1,000 and Soulstone 2,000 (50 per character a week) only for Abyss gear; Life Crystal 3,000 and Battle Enhance Scroll 10,000 only if you burn them. Skip the Rare Theostone Selection Chest (35,000), skins and wings.</li>
+      </ol>
+      <p class="hint">Prices and limits from the in-game shop (31 Dec). Steps mean the price rises once you buy out the current step.</p></div>
     </details>
 
     <details class="dg">
       <summary><span class="dn">Abyss Trade Shop: Outland</span><span class="req">Wanderer's Coins · new 30 Dec</span><span class="boss">Abyss window › Trade Shop › Outland</span></summary>
       <div class="dbody"><ol class="buy">
-        <li><b>Stigma Shard</b> — 350 coins, 20 per character for 7,000 coins. The limit rises to 40 on 6 Jan and 60 on 13 Jan. Buy these first every week.</li>
-        <li><b>Intermediate Manastone and Intermediate Soulstone</b> — 50 coins each, 20 a week.</li>
-        <li><b>Instant Clear Ticket: Ascension Trial</b> — a cheap extra Ascension clear if you're short on time.</li>
-        <li>Then Soul Crystals, gathering materials and Abyss Points.</li>
-        <li class="skip">Skins last.</li>
+        <li><b>Stigma Shard</b> — 350 coins, 20 per character (7,000). The total limit rises to 40 on 6 Jan and 60 on 13 Jan, so it's 20 more each week. Buy these first.</li>
+        <li><b>Radiant Odyle</b> 1,000 (1 a week) · <b>Soul Crystal</b> 1,000 (1) · <b>Abyss Points</b> 1,400 (1).</li>
+        <li><b>Instant Clear Ticket: Ascension Trial</b> — 50 each, 3 a week.</li>
+        <li><b>Odyle</b> 10 (125 a week) · <b>Fine Odyle</b> 30 (25) · <b>Pure Odyle</b> 90 (5).</li>
+        <li><b>Intermediate Manastone</b> and <b>Intermediate Soulstone</b> — 50 each, 20 a week.</li>
+        <li class="skip">Skins last: Undying Crimson Flames pieces cost 10,600–21,600, once per server.</li>
       </ol>
-      <p class="hint">Coins come from Outland matches by rank, with a weekly cap that resets on Wednesday. Prices for the second and third items are from shop data reported by players; NCSOFT listed only the items.</p></div>
+      <p class="hint">The shards plus every weekly item cost exactly 15,000, the weekly coin cap. So if you hit the cap, buy everything except skins. Weekly items are per server; shards per character. Prices from the in-game shop (31 Dec).</p></div>
     </details>
 
     <details class="dg">
@@ -1298,7 +1302,7 @@ const INFO = {
   outland:{what:"A solo battle royale for about 100 players. Everyone starts equal, whatever their gear, and your rank is how long you survive. Each match pays Wanderer's Coins by rank, up to a weekly cap.",
     where:["Abyss window","Abyss Outland"],
     unlock:"Character level 45 and item level 1,000.",
-    tips:["A match starts every 30 minutes, 11:10–13:40 and 20:10–23:40 every day.","The coin cap is 15,000 a week per server, shared by all your characters there, so farm it on the one that needs Stigma Shards most. It resets on Wednesday.","Only survival time counts, not kills. Pay goes from 10,000 for 1st to 5,000 for ranks 16–20, 3,000 for 51–60 and 1,000 for 91–100. So the cap takes 2–3 matches if you place well, about 5 mid-table, and up to 15 if you die early. The 20 Stigma Shards (7,000 coins) take at most 7.","Set your skills and Stigmas before you enter: players report you can't switch presets inside.","Spend coins in the Outland tab of the Abyss Trade Shop. Buy the Stigma Shards first: 350 coins each, 20 per character now, 40 from 6 Jan and 60 from 13 Jan.","Also sold there: Soul Crystals, gathering materials, Abyss Points, Manastones, Soulstones, Instant Clear Ticket: Ascension Trial and skins.","Gear you find inside a match stays in the match."], links:[G.dec30]},
+    tips:["A match starts every 30 minutes, 11:10–13:40 and 20:10–23:40 every day.","The coin cap is 15,000 a week per server, shared by all your characters there, so farm it on the one that needs Stigma Shards most. It resets on Wednesday.","Only survival time counts, not kills. Pay goes from 10,000 for 1st to 5,000 for ranks 16–20, 3,000 for 51–60 and 1,000 for 91–100. So the cap takes 2–3 matches if you place well, about 5 mid-table, and up to 15 if you die early. The 20 Stigma Shards (7,000 coins) take at most 7.","Set your skills and Stigmas before you enter: players report you can't switch presets inside.","Spend coins in the Outland tab of the Abyss Trade Shop. Buy the Stigma Shards first: 350 coins each, 20 per character now, 40 from 6 Jan and 60 from 13 Jan. Shards plus all weekly items cost exactly the 15,000 cap.","Also sold there: Soul Crystals, gathering materials, Abyss Points, Manastones, Soulstones, Instant Clear Ticket: Ascension Trial and skins.","Gear you find inside a match stays in the match."], links:[G.dec30]},
   fieldboss:{what:"New weekly Season Mission: defeat named field bosses. Each kill tier (1 to 5) pays Season 2 Oath Coins and Sync Stones.",
     where:["Season Mission","Weekly"],
     tips:["Field bosses also drop more Painting Fragments in Season 2.","Sync Stones work on both Unique and Heroic gear, 100% success."], links:[G.s2]},
