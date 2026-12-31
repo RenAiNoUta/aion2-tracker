@@ -83,6 +83,13 @@ section.list{display:flex;flex-direction:column;gap:8px}
 .info{min-width:0}
 .name{font-weight:600}
 .note{font-size:.82rem;color:var(--muted)}
+.list-h:has(.notes-tg){justify-content:flex-start;align-items:center}
+.list-h:has(.notes-tg)>span{margin-left:auto}
+.notes-tg{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:1px 9px 1px 6px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.72rem;font-weight:500}
+.notes-tg::before{content:"";width:11px;height:11px;border-radius:3px;border:1.5px solid var(--line);box-sizing:border-box}
+.notes-tg[aria-pressed="true"]{color:var(--fg);border-color:var(--accent);background:var(--accent-soft)}
+.notes-tg[aria-pressed="true"]::before{border-color:var(--accent);background:var(--accent)}
+.notes-tg:hover{border-color:var(--accent)}
 .counter{display:flex;align-items:center;gap:4px}
 .pip{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:transparent;padding:0}
 .pip.f{background:var(--accent);border-color:var(--accent)}
@@ -334,12 +341,12 @@ footer a{color:var(--accent)}
   </div>
 
   <section class="list" id="listD">
-    <div class="list-h"><h2>Daily</h2><span id="dHead"></span></div>
+    <div class="list-h"><h2>Daily</h2><span id="dHead"></span><button type="button" class="notes-tg" aria-pressed="true">Details</button></div>
     <div class="rows" id="rowsD"></div>
   </section>
 
   <section class="list" id="listW">
-    <div class="list-h"><h2>Weekly</h2><span id="wHead"></span></div>
+    <div class="list-h"><h2>Weekly</h2><span id="wHead"></span><button type="button" class="notes-tg" aria-pressed="true">Details</button></div>
     <div class="rows" id="rowsW"></div>
   </section>
 
@@ -1477,7 +1484,7 @@ function rowHTML(t, now){
     + '<div class="info"><div class="name"><span class="nm">'+esc(t.name)+'</span>'
       + (REQ[t.id]?' <span class="req" title="Minimum to enter">'+REQ[t.id].min+'</span>':'')
       + (INFO[t.id]?' <button type="button" class="ib" data-act="info" aria-expanded="'+openInfo.has(t.id)+'" aria-label="About '+esc(t.name)+'">i</button>':'')
-      + '</div>'+(t.note?'<div class="note">'+esc(t.note)+(remLbl?' · 🔔 '+remLbl:'')+'</div>':(remLbl?'<div class="note">🔔 '+remLbl+'</div>':''))+'</div>'
+      + '</div>'+(t.note&&!S.noNotes?'<div class="note">'+esc(t.note)+(remLbl?' · 🔔 '+remLbl:'')+'</div>':(remLbl?'<div class="note">🔔 '+remLbl+'</div>':''))+'</div>'
     + ctrl
     + '<button type="button" class="bell'+(r&&r.on?' set':'')+'" data-act="bell" aria-label="Reminder for '+esc(t.name)+'" aria-expanded="'+(openRem===t.id)+'">'+BELL+'</button>';
   if (openInfo.has(t.id) && INFO[t.id]) html += infoHTML(t);
@@ -1943,6 +1950,9 @@ $("secNav").addEventListener("click", e => {
   if (c) setSection(c.dataset.sec, c.getAttribute("aria-pressed") !== "true");
 });
 $("secAll").onclick = () => { S.secOff = []; save(); applySections(); };
+function applyNotes(){ document.querySelectorAll(".notes-tg").forEach(b => { b.setAttribute("aria-pressed", String(!S.noNotes)); b.title = S.noNotes ? "Show the line under each task" : "Hide the line under each task"; }); }
+document.querySelectorAll(".notes-tg").forEach(b => b.addEventListener("click", () => { S.noNotes = !S.noNotes; save(); applyNotes(); render(); }));
+applyNotes();
 // a link inside the page to a hidden section turns that section back on
 document.addEventListener("click", e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
