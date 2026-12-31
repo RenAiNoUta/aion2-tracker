@@ -1938,7 +1938,8 @@ function applySections(){
     c.setAttribute("aria-pressed", String(on));
     const sec = $(c.dataset.sec); if (sec) sec.hidden = !on;
   });
-  $("secAll").hidden = off.length === 0;
+  $("secAll").textContent = off.length ? "Show all" : "Hide all";
+  $("secAll").hidden = false;
 }
 function setSection(id, on){
   const off = new Set(Array.isArray(S.secOff) ? S.secOff : []);
@@ -1949,7 +1950,11 @@ $("secNav").addEventListener("click", e => {
   const c = e.target.closest(".chip");
   if (c) setSection(c.dataset.sec, c.getAttribute("aria-pressed") !== "true");
 });
-$("secAll").onclick = () => { S.secOff = []; save(); applySections(); };
+$("secAll").onclick = () => {
+  const off = Array.isArray(S.secOff) ? S.secOff : [];
+  S.secOff = off.length ? [] : [...document.querySelectorAll("#secNav .chip")].map(c => c.dataset.sec);
+  save(); applySections();
+};
 function applyNotes(){ document.querySelectorAll(".notes-tg").forEach(b => { b.setAttribute("aria-pressed", String(!S.noNotes)); b.title = S.noNotes ? "Show the line under each task" : "Hide the line under each task"; }); }
 document.querySelectorAll(".notes-tg").forEach(b => b.addEventListener("click", () => { S.noNotes = !S.noNotes; save(); applyNotes(); render(); }));
 applyNotes();
