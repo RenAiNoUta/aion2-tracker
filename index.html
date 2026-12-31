@@ -36,12 +36,16 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
 h1{font-family:var(--f-display);font-weight:400;font-size:2rem;letter-spacing:.02em;margin:0;line-height:1.1;text-wrap:balance}
+h1.brand{display:flex;align-items:center;gap:6px;font-family:var(--f-body);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0;line-height:1.3}
+.tonav{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:.8rem;letter-spacing:0}
+.tonav:hover{border-color:var(--accent)}
+@media (max-width:480px){h1.brand{font-size:.68rem;letter-spacing:.06em;gap:5px}.toolbar{gap:6px}.toolbar .btn{padding:4px 8px;font-size:.76rem}}
 h1 small{display:block;font-family:var(--f-body);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .sync{font-size:.8rem;color:var(--muted)}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-size:.88rem;font-weight:500}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 10px;font-size:.82rem;font-weight:500}
 .btn:hover{border-color:var(--accent)}
 .btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
 .btn.danger{color:var(--danger)}
@@ -239,6 +243,7 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;f
 .bb .mid{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;background:var(--sunk);color:var(--muted);padding:1px 6px;border-radius:5px;font-weight:700}
 .dbody .links a{color:var(--accent)}
 .jump{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.jump.bottom{border-top:1px solid var(--line);padding-top:12px;scroll-margin-top:16px}
 .jump .lbl{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
 .jump .sep{width:1px;align-self:stretch;background:var(--line);margin:3px 4px}
 .chip{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:2px 9px 2px 6px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.76rem;font-weight:500;line-height:1.2}
@@ -282,19 +287,12 @@ footer a{color:var(--accent)}
 <body>
 <div class="wrap">
   <header class="top">
-    <h1><small>Aion2 · Global · Season 2</small>Helper</h1>
+    <h1 class="brand"><span>Aion2 · Global · Season 2</span><a class="tonav" href="#secNav" title="Show or hide sections" aria-label="Jump to the section toggles at the bottom">↓</a></h1>
     <div class="toolbar">
       <button class="btn" id="btnEdit" type="button">Edit list</button>
       <button class="btn" id="btnSettings" type="button">Reminders</button>
     </div>
   </header>
-
-  <nav class="jump" id="secNav" aria-label="Sections to show">
-    <span class="lbl">Show</span>
-    <button type="button" class="chip" data-sec="clocks" aria-pressed="true">Reset timers</button><button type="button" class="chip" data-sec="rotation" aria-pressed="true">Season info</button><span class="sep" aria-hidden="true"></span>
-    <button type="button" class="chip" data-sec="listD" aria-pressed="true">Daily</button><button type="button" class="chip" data-sec="listW" aria-pressed="true">Weekly</button><button type="button" class="chip" data-sec="gear-route" aria-pressed="true">CP route</button><button type="button" class="chip" data-sec="classes" aria-pressed="true">Class basics</button><button type="button" class="chip" data-sec="cls-cleric" aria-pressed="true">Cleric</button><button type="button" class="chip" data-sec="cls-chanter" aria-pressed="true">Chanter</button><button type="button" class="chip" data-sec="arcana" aria-pressed="true">Arcana</button><button type="button" class="chip" data-sec="genus" aria-pressed="true">Genus Insight</button><button type="button" class="chip" data-sec="crafting" aria-pressed="true">Crafting</button><button type="button" class="chip" data-sec="shop-priorities" aria-pressed="true">Shops</button><button type="button" class="chip" data-sec="cheatsheet" aria-pressed="true">Conquest bosses</button><button type="button" class="chip" data-sec="transcendence-bosses" aria-pressed="true">Transcendence bosses</button><button type="button" class="chip" data-sec="ludra" aria-pressed="true">Ludra raid</button>
-    <button type="button" class="mini" id="secAll">Show all</button>
-  </nav>
 
   <div class="clocks" id="clocks">
     <div class="clock daily">
@@ -1253,6 +1251,13 @@ footer a{color:var(--accent)}
       </div>
     </details>
   </section>
+
+  <nav class="jump bottom" id="secNav" aria-label="Sections to show">
+    <span class="lbl">Show</span>
+    <button type="button" class="chip" data-sec="clocks" aria-pressed="true">Reset timers</button><button type="button" class="chip" data-sec="rotation" aria-pressed="true">Season info</button><span class="sep" aria-hidden="true"></span>
+    <button type="button" class="chip" data-sec="listD" aria-pressed="true">Daily</button><button type="button" class="chip" data-sec="listW" aria-pressed="true">Weekly</button><button type="button" class="chip" data-sec="gear-route" aria-pressed="true">CP route</button><button type="button" class="chip" data-sec="classes" aria-pressed="true">Class basics</button><button type="button" class="chip" data-sec="cls-cleric" aria-pressed="true">Cleric</button><button type="button" class="chip" data-sec="cls-chanter" aria-pressed="true">Chanter</button><button type="button" class="chip" data-sec="arcana" aria-pressed="true">Arcana</button><button type="button" class="chip" data-sec="genus" aria-pressed="true">Genus Insight</button><button type="button" class="chip" data-sec="crafting" aria-pressed="true">Crafting</button><button type="button" class="chip" data-sec="shop-priorities" aria-pressed="true">Shops</button><button type="button" class="chip" data-sec="cheatsheet" aria-pressed="true">Conquest bosses</button><button type="button" class="chip" data-sec="transcendence-bosses" aria-pressed="true">Transcendence bosses</button><button type="button" class="chip" data-sec="ludra" aria-pressed="true">Ludra raid</button>
+    <button type="button" class="mini" id="secAll">Show all</button>
+  </nav>
 
   <footer>Resets: daily 07:00 UTC, weekly Wednesday 07:00 UTC (server 16:00). Checks clear themselves at each reset. Updated for Global Season 2 (16 Dec 2026 – 10 Mar 2027) from the patch notes and community guides; last checked against the 23 Dec patch. Dates and Combat Power marked "planned" are NCSOFT's plans and can change; menu names can differ slightly in game. <span id="syncNote"></span></footer>
 </div>
